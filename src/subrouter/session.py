@@ -1,4 +1,4 @@
-"""Inter-prompt routing (Milestone 2): re-decide the model on every turn of a chat.
+"""Inter-prompt routing: re-decide the model on every turn of a chat.
 
 Most routers pick a model on the first prompt and keep it, because moving to
 another model later means the new model must read the whole history again. This

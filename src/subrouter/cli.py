@@ -81,7 +81,7 @@ def _parser() -> argparse.ArgumentParser:
     bench.add_argument("--per-run-budget", type=float, default=0.40, help="budget of each routed run")
     bench.add_argument("--out", type=Path, default=PROJECT_ROOT / "benchmark" / "results")
 
-    chat = sub.add_parser("chat", help="multi-turn chat, model re-decided every turn (Milestone 2)")
+    chat = sub.add_parser("chat", help="multi-turn chat, model re-decided every turn")
     chat.add_argument("--file", type=Path, required=True, help="script: turns separated by a line ---")
     chat.add_argument(
         "--policy",

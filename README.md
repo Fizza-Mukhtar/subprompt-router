@@ -17,36 +17,37 @@ uv run subrouter run --file examples/bugs.txt --delegation prefer --explain   # 
 
 ---
 
-## 1. What was asked, and my assumptions
+## 1. Background and scope
 
-The CTO asked, verbally (my wording may be slightly off):
+**Sub-prompt (intra-prompt) routing** splits one request into parts and sends
+each part to the model suited to it: a smaller model, a larger one, or one
+finetuned for that kind of task. **Inter-prompt routing** chooses a model for
+each turn of a conversation. Most routers decide once, on the first prompt,
+because moving a conversation to another model means the new model has to read
+the whole context again (a full prefill). KV-cache transfer between models
+targets that cost.
 
-> "Build a router or like a harness which allows sub-prompting, make sure the
-> routing side implementation is complete."
+References: [OneTriangle vision](https://onetriangle.ai/vision) (sub-prompt and
+inter-prompt routing) and the [Mapper API](https://onetriangle.ai/mapper-api) (a
+small model reads a document and a trained mapper converts its KV cache for a
+larger model).
 
-and described it as software engineering work that should show how I think.
+Scope of this repository:
 
-Context from OneTriangle's site:
-
-- **onetriangle.ai/vision**, *Applications*: "Subprompt routing (intra-prompt
-  routing)": every subagent works on a model finetuned for that purpose, or a
-  different sized model. "Inter-prompt routing": most routers choose a model on
-  the first prompt, because moving the cache to a new model later is too
-  expensive and slow. The page also says text handoff between models costs a
-  full prefill.
-- **onetriangle.ai/mapper-api** (Fine-tuned Mapper API): a small model reads the
-  document, a trained mapper converts its KV cache into a big model's
-  representation, and the big model answers without reading the document itself.
-
-Assumptions (my interpretation, not confirmed):
-
-| # | Assumption |
-|---|---|
-| A1 | The assignment is mainly **sub-prompt (intra-prompt) routing**. Inter-prompt routing is a second milestone, built after the must-haves were done and tested (section 12). |
-| A2 | "Sub-prompting" means both: the planner splits the prompt into subtasks, **and** a subagent may split its own subtask into sub-prompts (nested, with a depth limit). |
-| A3 | No finetuned model is available to me. The registry has one clearly labelled **stand-in** (`extract-ft`: claude-haiku-5-5 with an extraction prompt). It is shown as `[STAND-IN]` everywhere and is never presented as finetuned. |
-| A4 | KV-cache transfer is out of scope. The backend interface keeps a place for it (section 11); nothing in this repo transfers caches. |
-| A5 | All three Claude models have a 1M-token window, so context-size routing only bites on models that declare a smaller limit (the stand-in declares 32K, matching the document size the mapper API page mentions) and through Haiku's higher price above 100K prompt tokens. |
+- **Sub-prompting at two levels.** The planner splits a prompt into subtasks, and
+  a subagent may split its own subtask into sub-prompts, up to a depth limit
+  (default 2). Every subtask and sub-prompt is routed on its own labels.
+- **Inter-prompt routing** for chat sessions, with the switching cost included in
+  each decision (section 12).
+- **Finetuned models are a config entry.** No finetuned model is used here. The
+  registry has one stand-in, `extract-ft` (claude-haiku-5-5 with an extraction
+  system prompt), marked `[STAND-IN]` in every report and trace.
+- **KV-cache transfer is not implemented.** The backend interface leaves room for
+  it (section 11), and the trace measures the re-prefill it would remove
+  (section 7).
+- **Context size.** The three Claude models have 1M-token windows, so
+  context-size routing applies to models that declare a smaller limit (the
+  stand-in declares 32K) and through Haiku's long-prompt price above 100K tokens.
 
 ---
 
@@ -64,16 +65,21 @@ Assumptions (my interpretation, not confirmed):
    +-------------------------------------------+
                           | validated DAG (layers run in parallel)
                           v
-   +-------------------------------------------+     +---------------------------+
-   | Executor                                  |<----| RunLedger: $ budget,      |
-   |  for each ready subtask (concurrently):   |     | synthesis reserve, total  |
-   |   Router --(policy in config)--> model    |     | call limit (every call)   |
-   |   Backend.generate (timeout, semaphore)   |     +---------------------------+
-   |   Verifier -> ok | retry | escalate | end |
-   |   subagent may return sub-prompts:        |
-   |     each routed + run (depth 2), then the |
-   |     parent answers from their results     |
-   +-------------------------------------------+
+   +-------------------------------------------+          +---------------------------+
+   | Executor                                  |          | Router (code, no LLM)     |
+   |  for each ready subtask (concurrently):   |  labels  | policy from config:       |
+   |   ask the Router for a model              |--------->| - min tier from labels    |
+   |   Backend.generate (timeout, semaphore)   |<---------| - checks tier, context, $ |
+   |   Verifier -> ok | retry | escalate | end | model +  | - specialist if eligible  |
+   |   escalate: ask the Router again          | reasons  | - else cheapest eligible  |
+   |   subagent may return sub-prompts:        |          | escalation: one tier up,  |
+   |     each routed + run (depth 2), then the |          |   failed model excluded   |
+   |     parent answers from their results     |          +---------------------------+
+   |                                           |          +---------------------------+
+   |                                           |<---------| RunLedger: $ budget,      |
+   |                                           |          | synthesis reserve, total  |
+   |                                           |          | call limit (every call)   |
+   +-------------------------------------------+          +---------------------------+
                           | every subtask/sub-prompt in a terminal state
                           v
    +-------------------------------------------+
@@ -102,7 +108,7 @@ Assumptions (my interpretation, not confirmed):
 | `backend.py`, `anthropic_backend.py`, `fake_backend.py` | Backend interface and implementations. |
 | `trace.py`, `report.py`, `cli.py` | JSON trace, text report, commands. |
 | `bench.py` | The benchmark. |
-| `session.py` | Milestone 2: per-turn model choice in a chat, with switching cost and a KV-transfer what-if. |
+| `session.py` | Inter-prompt routing: per-turn model choice in a chat, with switching cost and a KV-transfer what-if. |
 
 ---
 
@@ -147,7 +153,7 @@ TOTALS  calls 7/40 | cost $0.0610 | 2 subtasks + 2 sub-prompts (max depth 2)
 
 ---
 
-## 4. Routing policy (the core)
+## 4. Routing policy
 
 **The LLM labels, code decides.** The planner (or a subagent creating
 sub-prompts) only labels work. The router turns labels into a model with rules
@@ -235,7 +241,7 @@ non-success is named in the answer, and the call limit is never exceeded.
 router rejects models whose worst-case cost (estimated input + `max_tokens`
 output) exceeds what is left; the final synthesis has a reserve (10%). Known gap:
 calls that start at the same moment can overshoot by the cost of the calls in
-flight. A reservation scheme would close it; I did not need it yet.
+flight. A reservation scheme would close it (section 13).
 
 ---
 
@@ -255,17 +261,16 @@ flight. A reservation scheme would close it; I did not need it yet.
 - **Total call limit** counts every call at every depth (planner, subagents,
   sub-prompts, retries, synthesis).
 
-**What real models did.** Under the default `delegation = "when_useful"`,
-Sonnet 5.5 never split anything in my real runs; a diagnostic call showed it
-choosing `"subprompts": []` because the task was small. Two harness bugs made
-this worse and were fixed after real runs: the base prompt also said "put your
-complete answer in answer", and `answer` came first in the schema (the model
-writes fields in schema order, so it had answered before deciding). With
-`delegation = "prefer"` (a firm rule: independent parts must be split) it split.
-In that run splitting **did not pay off**: the sub-prompts were code, the code
-floor kept them on Sonnet, and the subtask cost $0.022 instead of about $0.009.
-Sub-prompting pays only when the pieces can go to cheaper or specialist models,
-which is exactly the setting OneTriangle describes.
+**Observed behaviour.** Under the default `delegation = "when_useful"`,
+Sonnet 5.5 did not split any subtask in real runs; a diagnostic call showed it
+returning `"subprompts": []` because the task was small. Two prompt issues
+contributed and have been fixed: the base prompt also said "put your complete
+answer in answer", and `answer` came first in the schema (the model writes fields
+in schema order, so it answered before deciding). With `delegation = "prefer"`
+(a firm rule: independent parts must be split) it split. In that run splitting
+**did not pay off**: the sub-prompts were code, the code floor kept them on
+Sonnet, and the subtask cost $0.022 instead of about $0.009. Sub-prompting pays
+off only when the pieces can go to cheaper or specialist models.
 
 ---
 
@@ -329,7 +334,7 @@ API token usage x registry prices; latency = wall clock per run.
 
 (all scores 1.00)
 
-**Reading it honestly.**
+**Analysis.**
 
 - **Quality:** every strategy solved every task. This benchmark is too easy to
   separate the models, so it cannot show a quality benefit from routing. It only
@@ -341,7 +346,7 @@ API token usage x registry prices; latency = wall clock per run.
 - **Why (from the traces):**
   1. The Sonnet planner call costs $0.004-0.0125 and 2.4-6.4s on every prompt:
      $0.054 of routed's $0.124 (43%).
-  2. The planner marked 11 of 12 subtasks `exact_output`, and my
+  2. The planner marked 11 of 12 subtasks `exact_output`, and the
      `exact_output_min_tier = 2` floor (plus math/code floors) sent 6 of 8
      single-subtask prompts to Sonnet. Haiku 5.5 solved all 8 directly. The floors
      are too conservative for this model generation.
@@ -349,13 +354,13 @@ API token usage x registry prices; latency = wall clock per run.
      shared context (invoices: 6 calls, $0.051, 21s, vs one Opus call at $0.027).
   4. Where routing did what it should: extraction went to the cheap stand-in in 3
      tasks and was correct each time.
-- **What I would change, then measure:** skip or cheapen the planner for short
+- **Changes to evaluate next:** skip or cheapen the planner for short
   single-ask prompts (a Haiku planner, or no planner below a size threshold);
   calibrate floors from traces (Haiku handled the exact/math/code tasks here);
   add tasks hard enough that small models fail (long documents, multi-hop
   reasoning, larger code), which is where a router can trade cost for quality;
-  repeat runs to get variance. I did not tune the policy on these results, so
-  the numbers above are for the policy as designed before seeing them.
+  repeat runs to get variance. The policy was not tuned on these results; the
+  numbers above are for the policy as designed before the run.
 
 **Follow-up, chosen after seeing the results (post hoc, not a held-out test).**
 `config/lean.toml` changes only the two causes found above: the planner runs on
@@ -423,7 +428,7 @@ earn its overhead where small models fail, which this benchmark does not test.
 
 - **Planner overhead.** Every prompt pays one planner call (Sonnet). On simple
   prompts that is pure overhead compared with calling one model directly.
-- **Hand-written policy.** Tiers, floors and the latency ranks are my judgment,
+- **Hand-written policy.** Tiers, floors and the latency ranks are set by hand,
   not learned from data. The benchmark is far too small to tune them.
 - **Model-initiated sub-prompting is rare** with current models unless the policy
   insists (section 6), and it only helps if the pieces can use cheaper models.
@@ -434,7 +439,8 @@ earn its overhead where small models fail, which this benchmark does not test.
   a real finetuned model.
 - **Cost of timeouts** is recorded as 0 (no usage is returned); the API may still
   bill a call that the harness abandoned.
-- **One prompt cache per model**; the harness does not use prompt caching yet.
+- **Prompt caching** is used in chat sessions only (section 12); parallel
+  subtasks do not share a cached prompt yet.
 - **Benchmark**: 8 tasks, one run each, deterministic graders only.
 
 ---
@@ -448,7 +454,8 @@ Nothing here transfers KV caches. The interface leaves room for it:
   model prefills them again). A cache-transfer backend could, for an item whose
   producer it serves, import that producer's KV cache through a mapper and skip
   the prefill; for the user prompt it could prefill once with a small model and
-  map the cache into each larger model that needs it (the mapper-api idea).
+  map the cache into each larger model that needs it (the Mapper API approach,
+  section 1).
 - The trace already measures what this would save: `prompt_tokens` and
   `cross_model_tokens` re-prefill estimates.
 - It would change the economics of routing: today every handoff between models
@@ -458,7 +465,7 @@ Nothing here transfers KV caches. The interface leaves room for it:
 
 ---
 
-## 12. Milestone 2: inter-prompt routing (implemented after the must-haves)
+## 12. Inter-prompt routing (chat sessions)
 
 `src/subrouter/session.py`, `subrouter chat`. In a multi-turn chat the model is
 re-decided on **every** turn, and the cost of a new model re-reading the history
@@ -493,7 +500,7 @@ most routers do), `fixed:<model>`. Each turn can carry deterministic checks
 uv run subrouter chat --file examples/chat.txt --policy compare --fake --explain
 ```
 
-A unit test shows the trade-off the vision page describes: after a 200K-token
+A unit test shows why routers tend to keep the first model: after a 200K-token
 turn on Sonnet, a low-difficulty follow-up **stays on Sonnet**, because re-reading
 the history on Haiku (long-prompt rate plus cache write) costs more over three
 turns than reading it from Sonnet's cache, even though Haiku is the cheaper model.
@@ -513,7 +520,7 @@ down would pay.
 \* A grader artifact: Sonnet translated "ball" as "ballon", which is also correct;
 the literal check looked for "balle". Left as measured.
 
-- **Caching works for real.** Turns that stay on a model read the history from
+- **Prompt caching took effect.** Turns that stay on a model read the history from
   its cache (per_turn turn 4: 1,332 tokens `cache_read` on Haiku; fixed:opus turns
   4-5 likewise); switches show the cache write on the new model.
 - **Per-turn routing behaved as designed**: forced switch up for the hard turn
@@ -539,8 +546,8 @@ the literal check looked for "balle". Left as measured.
 4. Prompt caching for a shared long user prompt across parallel subagents on the
    same model.
 5. Reservation-based budget; an optional LLM judge for prose.
-6. A real cache-transfer backend behind `ModelBackend` (e.g. OneTriangle's
-   mapper API for long-document subtasks, with `context_limit = 32000`).
+6. A real cache-transfer backend behind `ModelBackend` (for example the Mapper
+   API for long-document subtasks, registered with `context_limit = 32000`).
 
 ---
 

@@ -64,7 +64,7 @@ max_subprompts = 4           # per subagent; each sub-prompt is routed on its ow
 delegation = "when_useful"
 
 # ---------------------------------------------------------------------------
-# Inter-prompt routing (Milestone 2, `subrouter chat`): the model is re-decided
+# Inter-prompt routing (`subrouter chat`): the model is re-decided
 # on every turn. Staying reads the history from the prompt cache (cheap);
 # switching makes the new model read the whole history again (cache write).
 # A switch is taken when it is cheaper over `horizon_turns`, or when the current
