@@ -1,0 +1,33 @@
+[project]
+name = "subrouter"
+version = "0.1.0"
+description = "A sub-prompt routing harness: plan, route, execute, verify, synthesize."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.17.0",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+subrouter = "subrouter.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src", "tests"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]

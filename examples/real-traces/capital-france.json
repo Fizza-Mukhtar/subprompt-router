@@ -1,0 +1,158 @@
+{
+  "trace_version": 1,
+  "run_id": "074f2352fac0",
+  "created_at": "2026-12-05T08:05:32+00:00",
+  "backend": "anthropic",
+  "prompt": "What is the capital of France?",
+  "complete": true,
+  "final_answer": "The capital of France is Paris.",
+  "planner": {
+    "model": "sonnet",
+    "attempts": [
+      {
+        "number": 1,
+        "accepted": true,
+        "problems": [],
+        "input_tokens": 1394,
+        "output_tokens": 126,
+        "cost_usd": 0.004048,
+        "latency_s": 3.7833
+      }
+    ],
+    "fallback_reason": null,
+    "decompose": false,
+    "reason": "This is a single simple factual question that one model can answer directly, so it does not need to be split.",
+    "layers": [
+      [
+        "t1"
+      ]
+    ]
+  },
+  "subtasks": [
+    {
+      "id": "t1",
+      "depth": 1,
+      "parent": null,
+      "title": "Answer capital question",
+      "instruction": "What is the capital of France?",
+      "task_type": "general",
+      "difficulty": "low",
+      "exact_output": false,
+      "needs_user_prompt": false,
+      "depends_on": [],
+      "status": "succeeded",
+      "skip_cause": null,
+      "detail": "answered by haiku",
+      "model": "haiku",
+      "models_tried": [
+        "haiku"
+      ],
+      "retries": 0,
+      "escalations": 0,
+      "cost_usd": 0.00010520000000000001,
+      "context": [],
+      "attempts": [
+        {
+          "number": 1,
+          "model": "haiku",
+          "api_model": "claude-haiku-5-5",
+          "stand_in": false,
+          "route": {
+            "subtask_id": "t1",
+            "model": "haiku",
+            "api_model": "claude-haiku-5-5",
+            "stand_in": false,
+            "required_tier": 1,
+            "floor_reasons": [
+              "difficulty=low -> tier 1"
+            ],
+            "reason": "haiku: cheapest of 2 eligible models (objective=cost); meets required tier 1 with tier 1; est $0.00052",
+            "escalation_reason": null,
+            "est_input_tokens": 248,
+            "candidates": [
+              {
+                "model": "extract-ft",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005248,
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general"
+                ]
+              },
+              {
+                "model": "haiku",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005248,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "sonnet",
+                "effective_tier": 2,
+                "est_cost_usd": 0.010496,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "opus",
+                "effective_tier": 3,
+                "est_cost_usd": 0.020992,
+                "eligible": false,
+                "rejections": [
+                  "worst-case cost $0.1610 > remaining budget $0.0860"
+                ]
+              }
+            ]
+          },
+          "max_tokens": 8000,
+          "outcome": "ok",
+          "detail": "",
+          "input_tokens": 917,
+          "output_tokens": 27,
+          "cost_usd": 0.00010520000000000001,
+          "latency_s": 1.591,
+          "context": []
+        }
+      ],
+      "unrouted": null,
+      "output": "The capital of France is Paris.",
+      "children": []
+    }
+  ],
+  "synthesis": {
+    "mode": "passthrough",
+    "detail": "single-subtask plan: its answer is the final answer",
+    "called": false,
+    "model": null,
+    "route": null,
+    "context": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0,
+    "latency_s": 0.0
+  },
+  "totals": {
+    "cost_usd": 0.0041532,
+    "budget_usd": 0.1,
+    "calls": 2,
+    "max_calls": 40,
+    "input_tokens": 2311,
+    "output_tokens": 153,
+    "retries": 0,
+    "escalations": 0,
+    "duration_s": 5.376,
+    "subtasks": 1,
+    "subprompts": 0,
+    "max_depth_reached": 1,
+    "status_counts": {
+      "succeeded": 1,
+      "failed": 0,
+      "refused": 0,
+      "skipped": 0
+    },
+    "reprefill_est_tokens": {
+      "prompt_tokens": 0,
+      "cross_model_tokens": 0
+    }
+  }
+}

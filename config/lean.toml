@@ -1,0 +1,166 @@
+# LEAN variant of default.toml, written AFTER seeing the first benchmark.
+# The benchmark traces showed (a) the Sonnet planner was 43% of routed cost and
+# (b) the exact_output / math / code floors sent work to Sonnet that Haiku 5.5
+# solved directly. This variant changes only those two things:
+#   - planner.model = "haiku"
+#   - exact_output_min_tier = 1 and no task-type floors
+# Because it was chosen after seeing the results, its benchmark numbers are a
+# post-hoc comparison, not a held-out evaluation.
+
+# subrouter default configuration.
+#
+# Everything the router is allowed to know about models lives here, not in code.
+# Adding a model (including a finetuned one) = adding a [[models]] entry.
+
+# Task types the planner may assign to a subtask. "general" is the fallback.
+# A model's `specialties` must come from this list.
+task_types = [
+  "general",
+  "extraction",
+  "classification",
+  "summarization",
+  "math",
+  "code",
+  "reasoning",
+  "writing",
+]
+
+# ---------------------------------------------------------------------------
+# Planner: turns the user prompt into a validated dependency graph of subtasks.
+# ---------------------------------------------------------------------------
+[planner]
+model = "haiku"      # LEAN: was sonnet
+max_tokens = 16000   # upper bound per planner call (thinking counts toward it)
+max_subtasks = 8     # larger plans are rejected as oversized
+max_attempts = 2     # 1 retry with the validation errors as feedback, then fall back
+timeout_s = 60
+
+# ---------------------------------------------------------------------------
+# Executor: runs ready subtasks concurrently, retries, escalates, and keeps
+# every subtask moving to a terminal state.
+#
+# Budget (simple version): before each call the router rejects models whose
+# worst-case cost (estimated input + max_output_tokens) exceeds what is left.
+# There is no reservation, so calls started at the same moment can overshoot
+# the budget by at most the cost of the calls in flight.
+# ---------------------------------------------------------------------------
+[executor]
+max_concurrency = 4          # model calls in flight at once
+call_timeout_s = 120         # per model call
+max_retries_per_model = 1    # same-model retries (timeouts, invalid or truncated output) before escalating
+max_output_tokens = 8000     # first call of a subagent (thinking counts toward it)
+max_output_tokens_cap = 16000  # a truncated reply is retried with double the tokens, up to this
+budget_usd = 2.00            # per run
+synthesis_reserve_usd = 0.20 # subtasks may not spend this; it is kept for the final answer
+max_total_calls = 40         # every model call in a run counts: planner, subagents, sub-prompts, retries, synthesis
+# Sub-prompting. Depth 1 = subtasks from the planner. Depth 2 = sub-prompts that a
+# depth-1 subagent creates for itself. At max_depth a subagent can no longer split
+# (the option is removed from its output schema and rejected if it tries anyway).
+max_depth = 2
+max_subprompts = 4           # per subagent; each sub-prompt is routed on its own
+# How strongly a subagent is asked to split: "when_useful" lets the model decide
+# (in our real runs it usually answered directly), "prefer" asks it to split any
+# task with two or more independent parts, so the parts can be routed separately.
+delegation = "when_useful"
+
+# ---------------------------------------------------------------------------
+# Inter-prompt routing (Milestone 2, `subrouter chat`): the model is re-decided
+# on every turn. Staying reads the history from the prompt cache (cheap);
+# switching makes the new model read the whole history again (cache write).
+# A switch is taken when it is cheaper over `horizon_turns`, or when the current
+# model is below the turn's required tier.
+# ---------------------------------------------------------------------------
+[session]
+labeller_model = "haiku"   # labels each turn (task type, difficulty, exact output)
+horizon_turns = 3          # this turn + the next 2: how long a switch has to pay for itself
+
+# ---------------------------------------------------------------------------
+# Routing policy. The router is plain code that applies these rules; no LLM
+# call is involved in choosing a model. For each subtask it:
+#   1. computes the required tier: the max of the floors below that apply,
+#   2. rejects models that are too weak, have too small a context window, are
+#      specialists for other task types, or would exceed the remaining budget,
+#   3. picks a specialist for the task type if one is eligible, otherwise the
+#      best model by `objective`.
+# Escalation after a failure = route again with the floor raised above the
+# model that failed. Budget never lowers the floor: we skip rather than
+# silently use a model the policy considers too weak.
+# ---------------------------------------------------------------------------
+[routing]
+objective = "cost"            # "cost" (cheapest eligible) or "latency" (fastest eligible)
+exact_output_min_tier = 1     # LEAN: was 2
+prefer_specialists = true     # use an eligible finetuned model for its task type
+specialist_tier_credit = 1    # a specialist counts this many tiers higher on its own task type
+context_headroom = 0.9        # use at most 90% of a model's context limit for input
+expected_output_tokens = 1000 # only for ranking/estimating cost before a call
+
+[routing.min_tier_by_difficulty]
+low = 1
+medium = 2
+high = 3
+
+[routing.min_tier_by_task_type]
+# LEAN: was code = 2, math = 2
+
+# ---------------------------------------------------------------------------
+# Model registry
+#
+#   name           registry key, used in routing rules and traces
+#   api_model      provider model id
+#   kind           base | finetuned | finetuned_standin
+#   tier           capability rank (1 = small). Escalation moves to a higher tier.
+#   latency_rank   speed rank set by hand (1 = fastest); a coarse ordinal, not a measurement
+#   effort         output_config.effort sent with each call (thinking depth / token spend)
+#   context_limit  max input tokens we allow for this entry
+#   specialties    task types this model is specialised for
+#   pricing        USD per million tokens. Prices: Anthropic published rates,
+#                  checked 2026-12-05. Update them here, never in code.
+# ---------------------------------------------------------------------------
+
+[[models]]
+name = "haiku"
+api_model = "claude-haiku-5-5"
+tier = 1
+latency_rank = 1
+context_limit = 1_000_000
+effort = "low"
+# Haiku 5.5 bills the whole request at a higher rate when the prompt is > 100K tokens.
+pricing = { input_per_mtok = 0.10, output_per_mtok = 0.50, long_context_threshold = 100_000, long_input_per_mtok = 0.50, long_output_per_mtok = 2.50 }
+
+[[models]]
+name = "sonnet"
+api_model = "claude-sonnet-5-5"
+tier = 2
+latency_rank = 2
+context_limit = 1_000_000
+effort = "medium"
+pricing = { input_per_mtok = 2.00, output_per_mtok = 10.00, cache_read_multiplier = 0.05 }
+
+[[models]]
+name = "opus"
+api_model = "claude-opus-5-5"
+tier = 3
+latency_rank = 3
+context_limit = 1_000_000
+effort = "medium"
+pricing = { input_per_mtok = 4.00, output_per_mtok = 20.00, cache_read_multiplier = 0.05 }
+
+# A STAND-IN for a model finetuned for extraction. We have no finetuned model, so
+# this entry runs on claude-haiku-5-5 with a task-specific system prompt. It is
+# labelled "[STAND-IN]" in every trace and report. Its context limit is declared
+# smaller than the base model's on purpose: small finetuned models often have
+# shorter windows, and this lets context-size routing be exercised and tested.
+[[models]]
+name = "extract-ft"
+kind = "finetuned_standin"
+api_model = "claude-haiku-5-5"
+tier = 1
+latency_rank = 1
+context_limit = 32_000
+effort = "low"
+specialties = ["extraction"]
+pricing = { input_per_mtok = 0.10, output_per_mtok = 0.50, long_context_threshold = 100_000, long_input_per_mtok = 0.50, long_output_per_mtok = 2.50 }
+system_prompt = """You are an extraction specialist. Copy names, numbers, dates, \
+identifiers and quoted strings exactly as they appear in the source. Never \
+paraphrase a value you extract. If a value is not present, say so instead of guessing."""
+note = "Not a finetuned model: claude-haiku-5-5 with an extraction-specific system prompt."

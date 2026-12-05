@@ -1,0 +1,2255 @@
+{
+  "meta": {
+    "date": "2026-12-05 08:18 UTC",
+    "backend": "anthropic",
+    "tasks": 8
+  },
+  "strategies": [
+    "routed",
+    "direct:haiku",
+    "direct:opus"
+  ],
+  "results": [
+    {
+      "task_id": "capital",
+      "strategy": "routed",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.006241999999999999,
+      "latency_s": 4.132770800031722,
+      "calls": 2,
+      "models": [
+        "sonnet"
+      ],
+      "note": "1 subtask(s), 0 sub-prompt(s), synthesis=passthrough",
+      "error": null,
+      "skipped": false,
+      "answer": "Canberra",
+      "trace": {
+        "trace_version": 1,
+        "run_id": "51227c87e1ab",
+        "created_at": "2026-12-05T08:17:02+00:00",
+        "backend": "anthropic",
+        "prompt": "What is the capital city of Australia? Reply with just the city name.",
+        "complete": true,
+        "final_answer": "Canberra",
+        "planner": {
+          "model": "sonnet",
+          "attempts": [
+            {
+              "number": 1,
+              "accepted": true,
+              "problems": [],
+              "input_tokens": 1406,
+              "output_tokens": 131,
+              "cost_usd": 0.004122,
+              "latency_s": 2.7132
+            }
+          ],
+          "fallback_reason": null,
+          "decompose": false,
+          "reason": "A single simple factual question that one model can answer directly without splitting.",
+          "layers": [
+            [
+              "t1"
+            ]
+          ]
+        },
+        "subtasks": [
+          {
+            "id": "t1",
+            "depth": 1,
+            "parent": null,
+            "title": "Answer capital question",
+            "instruction": "What is the capital city of Australia? Reply with just the city name.",
+            "task_type": "general",
+            "difficulty": "low",
+            "exact_output": true,
+            "needs_user_prompt": false,
+            "depends_on": [],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by sonnet",
+            "model": "sonnet",
+            "models_tried": [
+              "sonnet"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.00212,
+            "context": [],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "route": {
+                  "subtask_id": "t1",
+                  "model": "sonnet",
+                  "api_model": "claude-sonnet-5-5",
+                  "stand_in": false,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=low -> tier 1",
+                    "exact_output -> tier 2"
+                  ],
+                  "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01054",
+                  "escalation_reason": null,
+                  "est_input_tokens": 271,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005271000000000001,
+                      "eligible": false,
+                      "rejections": [
+                        "specialist for extraction, not general",
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005271000000000001,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.010542,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.021084,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 950,
+                "output_tokens": 22,
+                "cost_usd": 0.00212,
+                "latency_s": 1.4176,
+                "context": []
+              }
+            ],
+            "unrouted": null,
+            "output": "Canberra",
+            "children": []
+          }
+        ],
+        "synthesis": {
+          "mode": "passthrough",
+          "detail": "single-subtask plan: its answer is the final answer",
+          "called": false,
+          "model": null,
+          "route": null,
+          "context": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_s": 0.0
+        },
+        "totals": {
+          "cost_usd": 0.006241999999999999,
+          "budget_usd": 0.4,
+          "calls": 2,
+          "max_calls": 40,
+          "input_tokens": 2356,
+          "output_tokens": 153,
+          "retries": 0,
+          "escalations": 0,
+          "duration_s": 4.132,
+          "subtasks": 1,
+          "subprompts": 0,
+          "max_depth_reached": 1,
+          "status_counts": {
+            "succeeded": 1,
+            "failed": 0,
+            "refused": 0,
+            "skipped": 0
+          },
+          "reprefill_est_tokens": {
+            "prompt_tokens": 0,
+            "cross_model_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "capital",
+      "strategy": "direct:haiku",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 8.100000000000002e-06,
+      "latency_s": 0.9029238999355584,
+      "calls": 1,
+      "models": [
+        "haiku"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "Canberra",
+      "trace": null
+    },
+    {
+      "task_id": "capital",
+      "strategy": "direct:opus",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.000324,
+      "latency_s": 0.6160511000780389,
+      "calls": 1,
+      "models": [
+        "opus"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "Canberra",
+      "trace": null
+    },
+    {
+      "task_id": "invoices",
+      "strategy": "routed",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.0509294,
+      "latency_s": 21.32574400003068,
+      "calls": 6,
+      "models": [
+        "extract-ft",
+        "sonnet"
+      ],
+      "note": "4 subtask(s), 0 sub-prompt(s), synthesis=synthesized",
+      "error": null,
+      "skipped": false,
+      "answer": "**1. Line items**\n\n| Invoice | Date | Item | Qty | Unit price | Line total |\n|---|---|---|---|---|---|\n| NW-1042 | 2026-11-03 | Ergonomic chairs | 12 | $189.50 | $2,274.00 |\n| NW-1042 | 2026-11-03 | Standing desks | 4 | $612.00 | $2,448.00 |\n| NW-1077 | 2026-11-19 | Monitor arms | 30 | $54.25 | $1,627.50 |\n| NW-1077 | 2026-11-19 | Shipping | 1 | $85.00 | $85.00 |\n\n**2. Totals** (no tax included)\n- NW-1042: $4,722.00\n- NW-1077: $1,712.50\n- Combined: $6,434.50\n- If the 2% discount on NW-1042 is taken, the discount is $94.44, NW-1042 becomes $4,627.56, and the combined total is $6,340.06.\n\n**3. Payment terms and deadlines**\n- NW-1042 (net 30, 2% discount if paid within 10 days):\n  - Discount deadline: 2026-11-13\n  - Full payment due: 2026-12-03\n- NW-1077 (net 45):\n  - Full payment due: 2027-01-03\n\nThe first deadline is the NW-1042 discount deadline, 2026-11-13. The first full-payment due date is NW-1042's, 2026-12-03.\n\n**4. Draft email**\n\nSubject: Payment Details for Invoices NW-1042 and NW-1077\n\nHi Finance Team,\n\nPlease find the invoice totals and payment deadlines below.\n\nInvoice totals:\n- NW-1042: $4,722.00\n- NW-1077: $1,712.50\n- Combined total: $6,434.50\n\nEarly-payment discount (NW-1042 only):\nNW-1042 carries a 2% discount if paid within 10 days. Taking the discount reduces the NW-1042 amount by $94.44 to $4,627.56, which brings the combined total to $6,340.06. No tax is included in these figures.\n\nPayment deadlines:\n- 2026-11-13: Discount deadline for NW-1042 (pay by this date to take the 2% discount)\n- 2026-12-03: Net due date for NW-1042 (full amount of $4,722.00 if the discount is not taken)\n- 2027-01-03: Net due date for NW-1077 ($1,712.50)\n\nTo take advantage of the discount, please schedule the NW-1042 payment on or before 2026-11-13. Let me know if you need any further information.\n\nBest regards,\n[Your Name]",
+      "trace": {
+        "trace_version": 1,
+        "run_id": "03d83553f148",
+        "created_at": "2026-12-05T08:17:25+00:00",
+        "backend": "anthropic",
+        "prompt": "I have two invoices from Northwind Supplies.\n\nInvoice NW-1042 (dated 2026-11-03): 12 ergonomic chairs at $189.50 each; 4 standing desks at $612.00 each. Payment terms: net 30, 2% discount if paid within 10 days.\n\nInvoice NW-1077 (dated 2026-11-19): 30 monitor arms at $54.25 each; shipping $85.00. Payment terms: net 45.\n\nPlease (1) extract every line item exactly, (2) compute each invoice total and the combined total, (3) summarize the payment terms and which deadline comes first, and (4) draft a short email to our finance team with the totals and the deadlines.\n\nWrite all dates as YYYY-MM-DD.",
+        "complete": true,
+        "final_answer": "**1. Line items**\n\n| Invoice | Date | Item | Qty | Unit price | Line total |\n|---|---|---|---|---|---|\n| NW-1042 | 2026-11-03 | Ergonomic chairs | 12 | $189.50 | $2,274.00 |\n| NW-1042 | 2026-11-03 | Standing desks | 4 | $612.00 | $2,448.00 |\n| NW-1077 | 2026-11-19 | Monitor arms | 30 | $54.25 | $1,627.50 |\n| NW-1077 | 2026-11-19 | Shipping | 1 | $85.00 | $85.00 |\n\n**2. Totals** (no tax included)\n- NW-1042: $4,722.00\n- NW-1077: $1,712.50\n- Combined: $6,434.50\n- If the 2% discount on NW-1042 is taken, the discount is $94.44, NW-1042 becomes $4,627.56, and the combined total is $6,340.06.\n\n**3. Payment terms and deadlines**\n- NW-1042 (net 30, 2% discount if paid within 10 days):\n  - Discount deadline: 2026-11-13\n  - Full payment due: 2026-12-03\n- NW-1077 (net 45):\n  - Full payment due: 2027-01-03\n\nThe first deadline is the NW-1042 discount deadline, 2026-11-13. The first full-payment due date is NW-1042's, 2026-12-03.\n\n**4. Draft email**\n\nSubject: Payment Details for Invoices NW-1042 and NW-1077\n\nHi Finance Team,\n\nPlease find the invoice totals and payment deadlines below.\n\nInvoice totals:\n- NW-1042: $4,722.00\n- NW-1077: $1,712.50\n- Combined total: $6,434.50\n\nEarly-payment discount (NW-1042 only):\nNW-1042 carries a 2% discount if paid within 10 days. Taking the discount reduces the NW-1042 amount by $94.44 to $4,627.56, which brings the combined total to $6,340.06. No tax is included in these figures.\n\nPayment deadlines:\n- 2026-11-13: Discount deadline for NW-1042 (pay by this date to take the 2% discount)\n- 2026-12-03: Net due date for NW-1042 (full amount of $4,722.00 if the discount is not taken)\n- 2027-01-03: Net due date for NW-1077 ($1,712.50)\n\nTo take advantage of the discount, please schedule the NW-1042 payment on or before 2026-11-13. Let me know if you need any further information.\n\nBest regards,\n[Your Name]",
+        "planner": {
+          "model": "sonnet",
+          "attempts": [
+            {
+              "number": 1,
+              "accepted": true,
+              "problems": [],
+              "input_tokens": 1632,
+              "output_tokens": 925,
+              "cost_usd": 0.012514,
+              "latency_s": 6.4072
+            }
+          ],
+          "fallback_reason": null,
+          "decompose": true,
+          "reason": "The request has dependent steps: extract line items, compute totals, work out payment deadlines, then draft an email that uses those results. Splitting lets the math and date work be checked separately before the writing.",
+          "layers": [
+            [
+              "t1",
+              "t3"
+            ],
+            [
+              "t2"
+            ],
+            [
+              "t4"
+            ]
+          ]
+        },
+        "subtasks": [
+          {
+            "id": "t1",
+            "depth": 1,
+            "parent": null,
+            "title": "Extract line items",
+            "instruction": "From these invoices, list every line item exactly (invoice number, date, description, quantity, unit price). Invoice NW-1042 (dated 2026-11-03): 12 ergonomic chairs at $189.50 each; 4 standing desks at $612.00 each. Payment terms: net 30, 2% discount if paid within 10 days. Invoice NW-1077 (dated 2026-11-19): 30 monitor arms at $54.25 each; shipping $85.00. Payment terms: net 45. Write all dates as YYYY-MM-DD. Include shipping as a line item.",
+            "task_type": "extraction",
+            "difficulty": "low",
+            "exact_output": true,
+            "needs_user_prompt": false,
+            "depends_on": [],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by extract-ft [STAND-IN]",
+            "model": "extract-ft",
+            "models_tried": [
+              "extract-ft"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.0002054,
+            "context": [],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "extract-ft",
+                "api_model": "claude-haiku-5-5",
+                "stand_in": true,
+                "route": {
+                  "subtask_id": "t1",
+                  "model": "extract-ft",
+                  "api_model": "claude-haiku-5-5",
+                  "stand_in": true,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=low -> tier 1",
+                    "exact_output -> tier 2"
+                  ],
+                  "reason": "extract-ft [STAND-IN]: specialist for extraction (prefer_specialists=true); meets required tier 2 with tier 2; est $0.00054",
+                  "escalation_reason": null,
+                  "est_input_tokens": 364,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.0005364,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005364,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.010728,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.021456,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 1194,
+                "output_tokens": 172,
+                "cost_usd": 0.0002054,
+                "latency_s": 1.2191,
+                "context": []
+              }
+            ],
+            "unrouted": null,
+            "output": "Invoice NW-1042, 2026-11-03, ergonomic chairs, quantity 12, unit price $189.50\nInvoice NW-1042, 2026-11-03, standing desks, quantity 4, unit price $612.00\nInvoice NW-1077, 2026-11-19, monitor arms, quantity 30, unit price $54.25\nInvoice NW-1077, 2026-11-19, shipping, quantity 1, unit price $85.00",
+            "children": []
+          },
+          {
+            "id": "t2",
+            "depth": 1,
+            "parent": null,
+            "title": "Compute totals",
+            "instruction": "Using the line items provided, compute each line subtotal, the total of invoice NW-1042, the total of invoice NW-1077, and the combined total. Also compute the NW-1042 total if the 2% early-payment discount is taken, and the combined total with that discount. Show the arithmetic and double-check it. Amounts in USD with two decimals.",
+            "task_type": "math",
+            "difficulty": "medium",
+            "exact_output": true,
+            "needs_user_prompt": false,
+            "depends_on": [
+              "t1"
+            ],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by sonnet",
+            "model": "sonnet",
+            "models_tried": [
+              "sonnet"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.010278,
+            "context": [
+              {
+                "label": "result:t1 (Extract line items)",
+                "produced_by": "extract-ft",
+                "est_tokens": 75
+              }
+            ],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "route": {
+                  "subtask_id": "t2",
+                  "model": "sonnet",
+                  "api_model": "claude-sonnet-5-5",
+                  "stand_in": false,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=medium -> tier 2",
+                    "task_type=math -> tier 2",
+                    "exact_output -> tier 2"
+                  ],
+                  "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01082",
+                  "escalation_reason": null,
+                  "est_input_tokens": 410,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.000541,
+                      "eligible": false,
+                      "rejections": [
+                        "specialist for extraction, not math",
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.000541,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.01082,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.02164,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 1224,
+                "output_tokens": 783,
+                "cost_usd": 0.010278,
+                "latency_s": 5.4444,
+                "context": [
+                  {
+                    "label": "result:t1 (Extract line items)",
+                    "produced_by": "extract-ft",
+                    "est_tokens": 75
+                  }
+                ]
+              }
+            ],
+            "unrouted": null,
+            "output": "Line subtotals (quantity × unit price):\n- NW-1042 ergonomic chairs: 12 × 189.50 = 2,274.00 (12×189 = 2,268; 12×0.50 = 6)\n- NW-1042 standing desks: 4 × 612.00 = 2,448.00\n- NW-1077 monitor arms: 30 × 54.25 = 1,627.50 (30×54 = 1,620; 30×0.25 = 7.50)\n- NW-1077 shipping: 1 × 85.00 = 85.00\n\nInvoice totals:\n- NW-1042: 2,274.00 + 2,448.00 = $4,722.00\n- NW-1077: 1,627.50 + 85.00 = $1,712.50\n- Combined total: 4,722.00 + 1,712.50 = $6,434.50\n\nWith the 2% early-payment discount (applied to NW-1042 only, as the task specifies; no tax is included):\n- Discount: 4,722.00 × 0.02 = $94.44\n- NW-1042 after discount: 4,722.00 − 94.44 = $4,627.56 (check: 4,722 × 0.98 = 4,627.56)\n- Combined total with discount: 4,627.56 + 1,712.50 = $6,340.06\n\nDouble-check: 6,434.50 − 94.44 = 6,340.06, which matches. Sum of all four line subtotals: 2,274.00 + 2,448.00 + 1,627.50 + 85.00 = 6,434.50, which also matches.",
+            "children": []
+          },
+          {
+            "id": "t3",
+            "depth": 1,
+            "parent": null,
+            "title": "Summarize terms and deadlines",
+            "instruction": "Summarize the payment terms and compute the due dates, writing all dates as YYYY-MM-DD. NW-1042 is dated 2026-11-03 with net 30 and 2% discount if paid within 10 days (give the discount deadline and the net due date). NW-1077 is dated 2026-11-19 with net 45 (give the due date). State which deadline comes first overall and which is the first full-payment due date. Double-check the calendar arithmetic (November has 30 days, December has 31).",
+            "task_type": "reasoning",
+            "difficulty": "medium",
+            "exact_output": true,
+            "needs_user_prompt": false,
+            "depends_on": [],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by sonnet",
+            "model": "sonnet",
+            "models_tried": [
+              "sonnet"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.00685,
+            "context": [],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "route": {
+                  "subtask_id": "t3",
+                  "model": "sonnet",
+                  "api_model": "claude-sonnet-5-5",
+                  "stand_in": false,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=medium -> tier 2",
+                    "exact_output -> tier 2"
+                  ],
+                  "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01073",
+                  "escalation_reason": null,
+                  "est_input_tokens": 366,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005366,
+                      "eligible": false,
+                      "rejections": [
+                        "specialist for extraction, not reasoning",
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005366,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.010732,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.021464,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 1095,
+                "output_tokens": 466,
+                "cost_usd": 0.00685,
+                "latency_s": 4.2078,
+                "context": []
+              }
+            ],
+            "unrouted": null,
+            "output": "NW-1042 (invoice date 2026-11-03; terms: net 30, 2% discount if paid within 10 days):\n- Discount deadline: 2026-11-03 + 10 days = 2026-11-13 (pay by this date to take the 2% discount).\n- Net due date: 2026-11-03 + 30 days = 2026-12-03 (November has 30 days: 27 days remain after Nov 3 to reach Nov 30, plus 3 more days gives Dec 3). Full amount is due by this date.\n\nNW-1077 (invoice date 2026-11-19; terms: net 45):\n- Due date: 2026-11-19 + 45 days = 2027-01-03 (11 days remain in November to reach Nov 30, 31 days in December brings the total to 42 by Dec 31, plus 3 more days gives Jan 3, 2027).\n\nOrder of deadlines:\n1. 2026-11-13: NW-1042 discount deadline (earliest deadline overall)\n2. 2026-12-03: NW-1042 net due date (first full-payment due date)\n3. 2027-01-03: NW-1077 net due date\n\nSummary: The first deadline overall is the NW-1042 discount deadline, 2026-11-13. The first full-payment due date is NW-1042's net due date, 2026-12-03.",
+            "children": []
+          },
+          {
+            "id": "t4",
+            "depth": 1,
+            "parent": null,
+            "title": "Draft finance email",
+            "instruction": "Write a short, professional email to the finance team that states the NW-1042 total, the NW-1077 total, the combined total, the discount option, and the payment deadlines, with all dates as YYYY-MM-DD. Use the figures and dates from the provided results exactly, without changing them.",
+            "task_type": "writing",
+            "difficulty": "low",
+            "exact_output": true,
+            "needs_user_prompt": false,
+            "depends_on": [
+              "t2",
+              "t3"
+            ],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by sonnet",
+            "model": "sonnet",
+            "models_tried": [
+              "sonnet"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.008344,
+            "context": [
+              {
+                "label": "result:t2 (Compute totals)",
+                "produced_by": "sonnet",
+                "est_tokens": 223
+              },
+              {
+                "label": "result:t3 (Summarize terms and deadlines)",
+                "produced_by": "sonnet",
+                "est_tokens": 236
+              }
+            ],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "route": {
+                  "subtask_id": "t4",
+                  "model": "sonnet",
+                  "api_model": "claude-sonnet-5-5",
+                  "stand_in": false,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=low -> tier 1",
+                    "exact_output -> tier 2"
+                  ],
+                  "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01157",
+                  "escalation_reason": null,
+                  "est_input_tokens": 783,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005782999999999999,
+                      "eligible": false,
+                      "rejections": [
+                        "specialist for extraction, not writing",
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005782999999999999,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.011566,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.023132,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 2032,
+                "output_tokens": 428,
+                "cost_usd": 0.008344,
+                "latency_s": 3.4384,
+                "context": [
+                  {
+                    "label": "result:t2 (Compute totals)",
+                    "produced_by": "sonnet",
+                    "est_tokens": 223
+                  },
+                  {
+                    "label": "result:t3 (Summarize terms and deadlines)",
+                    "produced_by": "sonnet",
+                    "est_tokens": 236
+                  }
+                ]
+              }
+            ],
+            "unrouted": null,
+            "output": "Subject: Payment Details for Invoices NW-1042 and NW-1077\n\nHi Finance Team,\n\nPlease find the invoice totals and payment deadlines below.\n\nInvoice totals:\n- NW-1042: $4,722.00\n- NW-1077: $1,712.50\n- Combined total: $6,434.50\n\nEarly-payment discount (NW-1042 only):\nNW-1042 carries a 2% discount if paid within 10 days. Taking the discount reduces the NW-1042 amount by $94.44 to $4,627.56, which brings the combined total to $6,340.06. No tax is included in these figures.\n\nPayment deadlines:\n- 2026-11-13: Discount deadline for NW-1042 (pay by this date to take the 2% discount)\n- 2026-12-03: Net due date for NW-1042 (full amount of $4,722.00 if the discount is not taken)\n- 2027-01-03: Net due date for NW-1077 ($1,712.50)\n\nTo take advantage of the discount, please schedule the NW-1042 payment on or before 2026-11-13. Let me know if you need any further information.\n\nBest regards,\n[Your Name]",
+            "children": []
+          }
+        ],
+        "synthesis": {
+          "mode": "synthesized",
+          "detail": "combined by sonnet",
+          "called": true,
+          "model": "sonnet",
+          "route": {
+            "subtask_id": "synthesis",
+            "model": "sonnet",
+            "api_model": "claude-sonnet-5-5",
+            "stand_in": false,
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2",
+              "exact_output -> tier 2"
+            ],
+            "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01201",
+            "escalation_reason": null,
+            "est_input_tokens": 1007,
+            "candidates": [
+              {
+                "model": "extract-ft",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0006007,
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "haiku",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0006007,
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "sonnet",
+                "effective_tier": 2,
+                "est_cost_usd": 0.012014,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "opus",
+                "effective_tier": 3,
+                "est_cost_usd": 0.024028,
+                "eligible": true,
+                "rejections": []
+              }
+            ]
+          },
+          "context": [
+            {
+              "label": "user_prompt",
+              "produced_by": null,
+              "est_tokens": 150
+            },
+            {
+              "label": "result:t1 (Extract line items)",
+              "produced_by": "extract-ft",
+              "est_tokens": 75
+            },
+            {
+              "label": "result:t2 (Compute totals)",
+              "produced_by": "sonnet",
+              "est_tokens": 223
+            },
+            {
+              "label": "result:t3 (Summarize terms and deadlines)",
+              "produced_by": "sonnet",
+              "est_tokens": 236
+            },
+            {
+              "label": "result:t4 (Draft finance email)",
+              "produced_by": "sonnet",
+              "est_tokens": 225
+            }
+          ],
+          "input_tokens": 1989,
+          "output_tokens": 876,
+          "cost_usd": 0.012738,
+          "latency_s": 4.8133
+        },
+        "totals": {
+          "cost_usd": 0.0509294,
+          "budget_usd": 0.4,
+          "calls": 6,
+          "max_calls": 40,
+          "input_tokens": 9166,
+          "output_tokens": 3650,
+          "retries": 0,
+          "escalations": 0,
+          "duration_s": 21.325,
+          "subtasks": 4,
+          "subprompts": 0,
+          "max_depth_reached": 1,
+          "status_counts": {
+            "succeeded": 4,
+            "failed": 0,
+            "refused": 0,
+            "skipped": 0
+          },
+          "reprefill_est_tokens": {
+            "prompt_tokens": 150,
+            "cross_model_tokens": 150
+          }
+        }
+      }
+    },
+    {
+      "task_id": "invoices",
+      "strategy": "direct:haiku",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.0006362000000000001,
+      "latency_s": 5.051169799990021,
+      "calls": 1,
+      "models": [
+        "haiku"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "## 1. Line items (exactly as stated)\n\n**Invoice NW-1042 (dated 2026-11-03)**\n- 12 × ergonomic chairs @ $189.50\n- 4 × standing desks @ $612.00\n\n**Invoice NW-1077 (dated 2026-11-19)**\n- 30 × monitor arms @ $54.25\n- Shipping: $85.00\n\n## 2. Totals\n\n**NW-1042**\n- Chairs: 12 × $189.50 = $2,274.00\n- Desks: 4 × $612.00 = $2,448.00\n- **Invoice total: $4,722.00**\n\n**NW-1077**\n- Monitor arms: 30 × $54.25 = $1,627.50\n- Shipping: $85.00\n- **Invoice total: $1,712.50**\n\n**Combined total: $6,434.50**\n\n## 3. Payment terms and deadlines\n\n**NW-1042: net 30, 2% discount if paid within 10 days**\n- Discount deadline: 2026-11-13 (10 days after 2026-11-03). Paying $4,722.00 by this date saves 2% ($94.44), for a discounted amount of $4,627.56.\n- Net 30 due date: 2026-12-03.\n\n**NW-1077: net 45**\n- Due date: 2027-01-03 (45 days after 2026-11-19).\n\n**Which comes first:** The NW-1042 discount deadline, 2026-11-13, is the earliest deadline.\n\n## 4. Draft email to finance\n\n**Subject:** Northwind Supplies invoices: totals and payment deadlines\n\nHi team,\n\nPlease see below for the two Northwind Supplies invoices.\n\n- **NW-1042** (dated 2026-11-03): $4,722.00. Pay by **2026-11-13** to take the 2% early-payment discount, which brings the amount to $4,627.56. The full amount is due by **2026-12-03**.\n- **NW-1077** (dated 2026-11-19): $1,712.50. Due by **2027-01-03**.\n\n**Combined total: $6,434.50.**\n\nThe earliest deadline is 2026-11-13, for the discounted payment on NW-1042. Please prioritize that payment.\n\nThanks,\n[Your name]",
+      "trace": null
+    },
+    {
+      "task_id": "invoices",
+      "strategy": "direct:opus",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.027148,
+      "latency_s": 11.142105599981733,
+      "calls": 1,
+      "models": [
+        "opus"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "# Northwind Supplies Invoice Summary\n\n## 1. Line Items\n\n**Invoice NW-1042, dated 2026-11-03**\n\n| # | Description | Qty | Unit Price | Line Total |\n|---|---|---|---|---|\n| 1 | Ergonomic chairs | 12 | $189.50 | $2,274.00 |\n| 2 | Standing desks | 4 | $612.00 | $2,448.00 |\n\n**Invoice NW-1077, dated 2026-11-19**\n\n| # | Description | Qty | Unit Price | Line Total |\n|---|---|---|---|---|\n| 1 | Monitor arms | 30 | $54.25 | $1,627.50 |\n| 2 | Shipping | — | — | $85.00 |\n\n## 2. Totals\n\n| Invoice | Total | Total with Early-Payment Discount |\n|---|---|---|\n| NW-1042 | $4,722.00 | $4,627.56 (2% discount = $94.44) |\n| NW-1077 | $1,712.50 | No discount offered |\n| **Combined** | **$6,434.50** | **$6,340.06** |\n\n*No tax appears on either invoice, so none is included.*\n\n## 3. Payment Terms and Deadlines\n\nThese dates assume the terms count from each invoice date.\n\n| Invoice | Terms | Deadline |\n|---|---|---|\n| NW-1042 | 2% discount if paid within 10 days | **2026-11-13** (pay $4,627.56) |\n| NW-1042 | Net 30 | 2026-12-03 (pay $4,722.00) |\n| NW-1077 | Net 45 | 2027-01-03 (pay $1,712.50) |\n\n**The first deadline is 2026-11-13.** This is the last day to take the 2% discount on NW-1042, which saves $94.44. Even without the discount, NW-1042 is due before NW-1077.\n\n## 4. Draft Email\n\n**Subject:** Northwind Supplies invoices NW-1042 & NW-1077: totals and payment deadlines\n\nHi Finance team,\n\nWe have two open invoices from Northwind Supplies:\n\n- **NW-1042** (dated 2026-11-03): $4,722.00\n  - Terms are net 30, with a 2% discount if paid within 10 days.\n  - **Pay by 2026-11-13 to take the discount ($4,627.56, a saving of $94.44).**\n  - Otherwise, the full amount is due 2026-12-03.\n- **NW-1077** (dated 2026-11-19): $1,712.50 (includes $85.00 shipping)\n  - Terms are net 45, due 2027-01-03.\n\n**Combined total:** $6,434.50, or $6,340.06 if we take the NW-1042 discount.\n\nI recommend we process NW-1042 by 2026-11-13 to capture the early-payment discount. Please let me know if you need copies of the invoices.\n\nThanks,\n[Your name]",
+      "trace": null
+    },
+    {
+      "task_id": "orders",
+      "strategy": "routed",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.0061263,
+      "latency_s": 4.1466273999540135,
+      "calls": 2,
+      "models": [
+        "extract-ft"
+      ],
+      "note": "1 subtask(s), 0 sub-prompt(s), synthesis=passthrough",
+      "error": null,
+      "skipped": false,
+      "answer": "#A-1093: NOK 4,280.50\n#A-1101: NOK 615.00\n#B-0007: NOK 12,004.95",
+      "trace": {
+        "trace_version": 1,
+        "run_id": "a6e5aed6f2c9",
+        "created_at": "2026-12-05T08:17:45+00:00",
+        "backend": "anthropic",
+        "prompt": "Order log: #A-1093 shipped to Oslo, total NOK 4,280.50. #A-1101 cancelled (refund NOK 615.00). #B-0007 shipped to Bergen, total NOK 12,004.95.\n\nList each order ID with its amount, exactly as written in the log, one per line as `<id>: <amount>`.",
+        "complete": true,
+        "final_answer": "#A-1093: NOK 4,280.50\n#A-1101: NOK 615.00\n#B-0007: NOK 12,004.95",
+        "planner": {
+          "model": "sonnet",
+          "attempts": [
+            {
+              "number": 1,
+              "accepted": true,
+              "problems": [],
+              "input_tokens": 1498,
+              "output_tokens": 298,
+              "cost_usd": 0.005976,
+              "latency_s": 3.2733
+            }
+          ],
+          "fallback_reason": null,
+          "decompose": false,
+          "reason": "Simple single extraction task over a short log; one model can do it in one pass without splitting.",
+          "layers": [
+            [
+              "t1"
+            ]
+          ]
+        },
+        "subtasks": [
+          {
+            "id": "t1",
+            "depth": 1,
+            "parent": null,
+            "title": "Extract order IDs and amounts",
+            "instruction": "From this order log: \"#A-1093 shipped to Oslo, total NOK 4,280.50. #A-1101 cancelled (refund NOK 615.00). #B-0007 shipped to Bergen, total NOK 12,004.95.\" List each order ID with its amount, exactly as written in the log, one per line in the format `<id>: <amount>`. Keep the '#' in IDs and the 'NOK' prefix and number formatting exactly as written (e.g. `#A-1093: NOK 4,280.50`).",
+            "task_type": "extraction",
+            "difficulty": "low",
+            "exact_output": true,
+            "needs_user_prompt": false,
+            "depends_on": [],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by extract-ft [STAND-IN]",
+            "model": "extract-ft",
+            "models_tried": [
+              "extract-ft"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.00015030000000000002,
+            "context": [],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "extract-ft",
+                "api_model": "claude-haiku-5-5",
+                "stand_in": true,
+                "route": {
+                  "subtask_id": "t1",
+                  "model": "extract-ft",
+                  "api_model": "claude-haiku-5-5",
+                  "stand_in": true,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=low -> tier 1",
+                    "exact_output -> tier 2"
+                  ],
+                  "reason": "extract-ft [STAND-IN]: specialist for extraction (prefer_specialists=true); meets required tier 2 with tier 2; est $0.00053",
+                  "escalation_reason": null,
+                  "est_input_tokens": 350,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.000535,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.000535,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.0107,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.0214,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 1178,
+                "output_tokens": 65,
+                "cost_usd": 0.00015030000000000002,
+                "latency_s": 0.8722,
+                "context": []
+              }
+            ],
+            "unrouted": null,
+            "output": "#A-1093: NOK 4,280.50\n#A-1101: NOK 615.00\n#B-0007: NOK 12,004.95",
+            "children": []
+          }
+        ],
+        "synthesis": {
+          "mode": "passthrough",
+          "detail": "single-subtask plan: its answer is the final answer",
+          "called": false,
+          "model": null,
+          "route": null,
+          "context": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_s": 0.0
+        },
+        "totals": {
+          "cost_usd": 0.0061263,
+          "budget_usd": 0.4,
+          "calls": 2,
+          "max_calls": 40,
+          "input_tokens": 2676,
+          "output_tokens": 363,
+          "retries": 0,
+          "escalations": 0,
+          "duration_s": 4.146,
+          "subtasks": 1,
+          "subprompts": 0,
+          "max_depth_reached": 1,
+          "status_counts": {
+            "succeeded": 1,
+            "failed": 0,
+            "refused": 0,
+            "skipped": 0
+          },
+          "reprefill_est_tokens": {
+            "prompt_tokens": 0,
+            "cross_model_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "orders",
+      "strategy": "direct:haiku",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.00011679999999999999,
+      "latency_s": 1.2313936999998987,
+      "calls": 1,
+      "models": [
+        "haiku"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "#A-1093: NOK 4,280.50\n#A-1101: NOK 615.00\n#B-0007: NOK 12,004.95",
+      "trace": null
+    },
+    {
+      "task_id": "orders",
+      "strategy": "direct:opus",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.003332,
+      "latency_s": 1.8247152999974787,
+      "calls": 1,
+      "models": [
+        "opus"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "#A-1093: NOK 4,280.50\n#A-1101: NOK 615.00\n#B-0007: NOK 12,004.95\n\nNote: #A-1101 was cancelled, so its amount is a refund rather than an order total.",
+      "trace": null
+    },
+    {
+      "task_id": "isbn",
+      "strategy": "routed",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.010444,
+      "latency_s": 5.057911099982448,
+      "calls": 2,
+      "models": [
+        "sonnet"
+      ],
+      "note": "1 subtask(s), 0 sub-prompt(s), synthesis=passthrough",
+      "error": null,
+      "skipped": false,
+      "answer": "```python\ndef is_valid_isbn10(s: str) -> bool:\n    t = s.replace('-', '')\n    if len(t) != 10:\n        return False\n    if not all(c in '0123456789' for c in t[:9]):\n        return False\n    last = t[9]\n    if last == 'X':\n        last_val = 10\n    elif last in '0123456789':\n        last_val = int(last)\n    else:\n        return False\n    total = sum(int(c) * (10 - i) for i, c in enumerate(t[:9]))\n    total += last_val * 1\n    return total % 11 == 0\n```",
+      "trace": {
+        "trace_version": 1,
+        "run_id": "2ffdf25d6d2e",
+        "created_at": "2026-12-05T08:17:54+00:00",
+        "backend": "anthropic",
+        "prompt": "Write a Python function is_valid_isbn10(s: str) -> bool that returns True for a valid ISBN-10 and False otherwise. Hyphens may appear and are ignored; the last character may be 'X' (value 10); anything else is invalid. Put the code in one ```python block.",
+        "complete": true,
+        "final_answer": "```python\ndef is_valid_isbn10(s: str) -> bool:\n    t = s.replace('-', '')\n    if len(t) != 10:\n        return False\n    if not all(c in '0123456789' for c in t[:9]):\n        return False\n    last = t[9]\n    if last == 'X':\n        last_val = 10\n    elif last in '0123456789':\n        last_val = int(last)\n    else:\n        return False\n    total = sum(int(c) * (10 - i) for i, c in enumerate(t[:9]))\n    total += last_val * 1\n    return total % 11 == 0\n```",
+        "planner": {
+          "model": "sonnet",
+          "attempts": [
+            {
+              "number": 1,
+              "accepted": true,
+              "problems": [],
+              "input_tokens": 1479,
+              "output_tokens": 301,
+              "cost_usd": 0.005968,
+              "latency_s": 2.6767
+            }
+          ],
+          "fallback_reason": null,
+          "decompose": false,
+          "reason": "This is a single, short coding task that one capable model can complete in one pass, so splitting it would add no value.",
+          "layers": [
+            [
+              "t1"
+            ]
+          ]
+        },
+        "subtasks": [
+          {
+            "id": "t1",
+            "depth": 1,
+            "parent": null,
+            "title": "Write ISBN-10 validator",
+            "instruction": "Write a Python function is_valid_isbn10(s: str) -> bool that returns True for a valid ISBN-10 and False otherwise. Hyphens may appear anywhere and are ignored. After removing hyphens, the string must be exactly 10 characters: the first 9 must be digits, and the last character may be a digit or 'X' (value 10). Anything else is invalid. The checksum is valid if the sum of digit_i * (10 - i) for i = 0..9 is divisible by 11. Put the code in one ```python block.",
+            "task_type": "code",
+            "difficulty": "low",
+            "exact_output": true,
+            "needs_user_prompt": false,
+            "depends_on": [],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by sonnet",
+            "model": "sonnet",
+            "models_tried": [
+              "sonnet"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.004476,
+            "context": [],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "route": {
+                  "subtask_id": "t1",
+                  "model": "sonnet",
+                  "api_model": "claude-sonnet-5-5",
+                  "stand_in": false,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=low -> tier 1",
+                    "task_type=code -> tier 2",
+                    "exact_output -> tier 2"
+                  ],
+                  "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01074",
+                  "escalation_reason": null,
+                  "est_input_tokens": 369,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005369,
+                      "eligible": false,
+                      "rejections": [
+                        "specialist for extraction, not code",
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005369,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.010738,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.021476,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 1108,
+                "output_tokens": 226,
+                "cost_usd": 0.004476,
+                "latency_s": 2.3799,
+                "context": []
+              }
+            ],
+            "unrouted": null,
+            "output": "```python\ndef is_valid_isbn10(s: str) -> bool:\n    t = s.replace('-', '')\n    if len(t) != 10:\n        return False\n    if not all(c in '0123456789' for c in t[:9]):\n        return False\n    last = t[9]\n    if last == 'X':\n        last_val = 10\n    elif last in '0123456789':\n        last_val = int(last)\n    else:\n        return False\n    total = sum(int(c) * (10 - i) for i, c in enumerate(t[:9]))\n    total += last_val * 1\n    return total % 11 == 0\n```",
+            "children": []
+          }
+        ],
+        "synthesis": {
+          "mode": "passthrough",
+          "detail": "single-subtask plan: its answer is the final answer",
+          "called": false,
+          "model": null,
+          "route": null,
+          "context": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_s": 0.0
+        },
+        "totals": {
+          "cost_usd": 0.010444,
+          "budget_usd": 0.4,
+          "calls": 2,
+          "max_calls": 40,
+          "input_tokens": 2587,
+          "output_tokens": 527,
+          "retries": 0,
+          "escalations": 0,
+          "duration_s": 5.058,
+          "subtasks": 1,
+          "subprompts": 0,
+          "max_depth_reached": 1,
+          "status_counts": {
+            "succeeded": 1,
+            "failed": 0,
+            "refused": 0,
+            "skipped": 0
+          },
+          "reprefill_est_tokens": {
+            "prompt_tokens": 0,
+            "cross_model_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "isbn",
+      "strategy": "direct:haiku",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.0001754,
+      "latency_s": 1.8283914000494406,
+      "calls": 1,
+      "models": [
+        "haiku"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "Here's a function that validates ISBN-10 strings according to the rules you described: hyphens are stripped, the string must contain exactly 10 valid characters after that, the first nine must be digits, and the last may be a digit or 'X' (value 10). The check passes when the weighted sum (weights 10 down to 1) is divisible by 11.\n\n```python\ndef is_valid_isbn10(s: str) -> bool:\n    if not isinstance(s, str):\n        return False\n\n    # Remove hyphens\n    chars = s.replace(\"-\", \"\")\n\n    # Must be exactly 10 characters after removing hyphens\n    if len(chars) != 10:\n        return False\n\n    total = 0\n    for i, ch in enumerate(chars):\n        weight = 10 - i\n        if ch.isdigit() and ch in \"0123456789\":\n            value = int(ch)\n        elif i == 9 and ch == \"X\":\n            value = 10\n        else:\n            return False\n        total += weight * value\n\n    return total % 11 == 0\n```",
+      "trace": null
+    },
+    {
+      "task_id": "isbn",
+      "strategy": "direct:opus",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.013356,
+      "latency_s": 5.8479108000174165,
+      "calls": 1,
+      "models": [
+        "opus"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "```python\ndef is_valid_isbn10(s: str) -> bool:\n    \"\"\"\n    Return True if `s` is a valid ISBN-10, False otherwise.\n\n    Rules:\n      - Hyphens may appear anywhere and are ignored.\n      - After removing hyphens, exactly 10 characters must remain.\n      - The first 9 characters must be ASCII digits 0-9.\n      - The last character must be an ASCII digit or 'X' (value 10).\n      - Checksum: sum of (weight * value) with weights 10 down to 1\n        must be divisible by 11.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n\n    chars = s.replace(\"-\", \"\")\n    if len(chars) != 10:\n        return False\n\n    total = 0\n    for i, c in enumerate(chars):\n        if \"0\" <= c <= \"9\":\n            value = ord(c) - ord(\"0\")\n        elif c == \"X\" and i == 9:\n            value = 10\n        else:\n            return False\n        total += (10 - i) * value\n\n    return total % 11 == 0\n```\n\nOnly the uppercase `'X'` is accepted, as the spec states. The digit check uses an explicit ASCII range rather than `str.isdigit()`. This rejects Unicode digits such as `'²'` or `'٣'`.",
+      "trace": null
+    },
+    {
+      "task_id": "dates",
+      "strategy": "routed",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.013972,
+      "latency_s": 7.7403693000087515,
+      "calls": 2,
+      "models": [
+        "sonnet"
+      ],
+      "note": "1 subtask(s), 0 sub-prompt(s), synthesis=passthrough",
+      "error": null,
+      "skipped": false,
+      "answer": "1) 2026-03-15 is a Sunday. Calculation: 2026-01-01 is a Thursday. March 1 is 31+28 = 59 days later, and 59 mod 7 = 3, so March 1 is a Sunday. March 15 is 14 days after that, so it is also a Sunday.\n\n2) There are 285 days from 2026-03-15 to 2026-12-25. Calculation using day of year: Dec 25 is day 359 (334 days through Nov 30 + 25) and Mar 15 is day 74 (31+28+15), so 359 - 74 = 285. Check by month: 16 (rest of March) + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30 + 25 = 285. As a cross-check, 285 mod 7 = 5, so Dec 25 falls on a Friday.\n\nFinal answers: 1) Sunday; 2) 285 days.",
+      "trace": {
+        "trace_version": 1,
+        "run_id": "37833c1186dc",
+        "created_at": "2026-12-05T08:18:10+00:00",
+        "backend": "anthropic",
+        "prompt": "What day of the week is 2026-03-15? And how many days are there from 2026-03-15 to 2026-12-25 (count 2026-12-25 but not 2026-03-15)?",
+        "complete": true,
+        "final_answer": "1) 2026-03-15 is a Sunday. Calculation: 2026-01-01 is a Thursday. March 1 is 31+28 = 59 days later, and 59 mod 7 = 3, so March 1 is a Sunday. March 15 is 14 days after that, so it is also a Sunday.\n\n2) There are 285 days from 2026-03-15 to 2026-12-25. Calculation using day of year: Dec 25 is day 359 (334 days through Nov 30 + 25) and Mar 15 is day 74 (31+28+15), so 359 - 74 = 285. Check by month: 16 (rest of March) + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30 + 25 = 285. As a cross-check, 285 mod 7 = 5, so Dec 25 falls on a Friday.\n\nFinal answers: 1) Sunday; 2) 285 days.",
+        "planner": {
+          "model": "sonnet",
+          "attempts": [
+            {
+              "number": 1,
+              "accepted": true,
+              "problems": [],
+              "input_tokens": 1445,
+              "output_tokens": 221,
+              "cost_usd": 0.0051,
+              "latency_s": 2.4927
+            }
+          ],
+          "fallback_reason": null,
+          "decompose": false,
+          "reason": "Two small date calculations that one model can answer together in a single pass, so splitting would add no value.",
+          "layers": [
+            [
+              "t1"
+            ]
+          ]
+        },
+        "subtasks": [
+          {
+            "id": "t1",
+            "depth": 1,
+            "parent": null,
+            "title": "Date weekday and day count",
+            "instruction": "Answer two questions. 1) What day of the week is 2026-03-15? 2) How many days are there from 2026-03-15 to 2026-12-25, counting 2026-12-25 but not 2026-03-15 (i.e., the difference in days)? Show brief calculation and give both final answers clearly.",
+            "task_type": "math",
+            "difficulty": "low",
+            "exact_output": true,
+            "needs_user_prompt": false,
+            "depends_on": [],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by sonnet",
+            "model": "sonnet",
+            "models_tried": [
+              "sonnet"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.008872,
+            "context": [],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "route": {
+                  "subtask_id": "t1",
+                  "model": "sonnet",
+                  "api_model": "claude-sonnet-5-5",
+                  "stand_in": false,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=low -> tier 1",
+                    "task_type=math -> tier 2",
+                    "exact_output -> tier 2"
+                  ],
+                  "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01063",
+                  "escalation_reason": null,
+                  "est_input_tokens": 317,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005317000000000001,
+                      "eligible": false,
+                      "rejections": [
+                        "specialist for extraction, not math",
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005317000000000001,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.010634,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.021268,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 1031,
+                "output_tokens": 681,
+                "cost_usd": 0.008872,
+                "latency_s": 5.2464,
+                "context": []
+              }
+            ],
+            "unrouted": null,
+            "output": "1) 2026-03-15 is a Sunday. Calculation: 2026-01-01 is a Thursday. March 1 is 31+28 = 59 days later, and 59 mod 7 = 3, so March 1 is a Sunday. March 15 is 14 days after that, so it is also a Sunday.\n\n2) There are 285 days from 2026-03-15 to 2026-12-25. Calculation using day of year: Dec 25 is day 359 (334 days through Nov 30 + 25) and Mar 15 is day 74 (31+28+15), so 359 - 74 = 285. Check by month: 16 (rest of March) + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30 + 25 = 285. As a cross-check, 285 mod 7 = 5, so Dec 25 falls on a Friday.\n\nFinal answers: 1) Sunday; 2) 285 days.",
+            "children": []
+          }
+        ],
+        "synthesis": {
+          "mode": "passthrough",
+          "detail": "single-subtask plan: its answer is the final answer",
+          "called": false,
+          "model": null,
+          "route": null,
+          "context": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_s": 0.0
+        },
+        "totals": {
+          "cost_usd": 0.013972,
+          "budget_usd": 0.4,
+          "calls": 2,
+          "max_calls": 40,
+          "input_tokens": 2476,
+          "output_tokens": 902,
+          "retries": 0,
+          "escalations": 0,
+          "duration_s": 7.74,
+          "subtasks": 1,
+          "subprompts": 0,
+          "max_depth_reached": 1,
+          "status_counts": {
+            "succeeded": 1,
+            "failed": 0,
+            "refused": 0,
+            "skipped": 0
+          },
+          "reprefill_est_tokens": {
+            "prompt_tokens": 0,
+            "cross_model_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "dates",
+      "strategy": "direct:haiku",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.00024,
+      "latency_s": 2.4099468999775127,
+      "calls": 1,
+      "models": [
+        "haiku"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "**2026-03-15 is a Sunday.**\n\n**285 days** pass from 2026-03-15 to 2026-12-25, counting 2026-12-25 but not 2026-03-15. March 15 is day 74 of the year and December 25 is day 359, so 359 − 74 = 285.",
+      "trace": null
+    },
+    {
+      "task_id": "dates",
+      "strategy": "direct:opus",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.00952,
+      "latency_s": 4.428097299998626,
+      "calls": 1,
+      "models": [
+        "opus"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "**2026-03-15 is a Sunday.** There are **285 days** from 2026-03-15 to 2026-12-25, counting 2026-12-25 but not 2026-03-15.\n\n**Day of the week**\n- January 1, 2026 is a Thursday.\n- 2026 is not a leap year, so February has 28 days.\n- March 15 is day 31 (Jan) + 28 (Feb) + 15 = **74** of the year.\n- That is 73 days after January 1, and 73 mod 7 = 3.\n- Thursday + 3 days = **Sunday**.\n\n**Days between the dates**\n- December 25 is day 334 (Jan–Nov) + 25 = **359** of the year.\n- The days from March 15 (excluded) to December 25 (included) are 359 − 74 = **285 days**.",
+      "trace": null
+    },
+    {
+      "task_id": "reviews",
+      "strategy": "routed",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.019576499999999997,
+      "latency_s": 14.309956999961287,
+      "calls": 4,
+      "models": [
+        "extract-ft",
+        "sonnet"
+      ],
+      "note": "2 subtask(s), 0 sub-prompt(s), synthesis=synthesized",
+      "error": null,
+      "skipped": false,
+      "answer": "**Extracted review details**\n\n| Review | Reviewer | Date | Sentiment | Main complaint/praise sentence |\n|---|---|---|---|---|\n| A | Priya | 2026-10-02 | Mixed | \"Boils fast, but the lid hinge snapped after two weeks.\" |\n| B | Tom | 2026-10-11 | Positive | \"Love the temperature presets.\" |\n| C | Lena | 2026-10-20 | Negative | \"Water tastes like plastic for the first few uses.\" |\n\nNote on Review A: the extraction result picked \"Support took 9 days to reply.\" as the main complaint, but also called the hinge failure equally clear. Because the summary below treats the hinge as the top issue, I've listed the hinge sentence here for consistency. The support sentence is the other candidate.\n\n**Summary for the product team**\n\nFeedback on the Model X kettle across three reviews (Priya, Tom, Lena) is mixed, with Tom praising the temperature presets as the standout feature. The top issue to fix first is the lid hinge that snapped after two weeks (Priya's review), because a structural failure this early makes the kettle unusable and is the most likely to drive returns. Secondary concerns to follow up on are the plastic taste in the water during the first few uses (Lena) and a 9-day support response time (Priya).",
+      "trace": {
+        "trace_version": 1,
+        "run_id": "b919f26fdd75",
+        "created_at": "2026-12-05T08:18:31+00:00",
+        "backend": "anthropic",
+        "prompt": "Three customer reviews of our Model X kettle:\n\nReview A (by Priya, 2026-10-02): \"Boils fast, but the lid hinge snapped after two weeks. Support took 9 days to reply.\"\nReview B (by Tom, 2026-10-11): \"Love the temperature presets. The 80 C setting is perfect for green tea. Five stars.\"\nReview C (by Lena, 2026-10-20): \"Water tastes like plastic for the first few uses. Returned it.\"\n\nFor each review, extract the reviewer, the date, the sentiment (positive, negative or mixed) and the exact sentence that states the main complaint or praise. Then write a three-sentence summary for the product team that names the top issue to fix first.\n",
+        "complete": true,
+        "final_answer": "**Extracted review details**\n\n| Review | Reviewer | Date | Sentiment | Main complaint/praise sentence |\n|---|---|---|---|---|\n| A | Priya | 2026-10-02 | Mixed | \"Boils fast, but the lid hinge snapped after two weeks.\" |\n| B | Tom | 2026-10-11 | Positive | \"Love the temperature presets.\" |\n| C | Lena | 2026-10-20 | Negative | \"Water tastes like plastic for the first few uses.\" |\n\nNote on Review A: the extraction result picked \"Support took 9 days to reply.\" as the main complaint, but also called the hinge failure equally clear. Because the summary below treats the hinge as the top issue, I've listed the hinge sentence here for consistency. The support sentence is the other candidate.\n\n**Summary for the product team**\n\nFeedback on the Model X kettle across three reviews (Priya, Tom, Lena) is mixed, with Tom praising the temperature presets as the standout feature. The top issue to fix first is the lid hinge that snapped after two weeks (Priya's review), because a structural failure this early makes the kettle unusable and is the most likely to drive returns. Secondary concerns to follow up on are the plastic taste in the water during the first few uses (Lena) and a 9-day support response time (Priya).",
+        "planner": {
+          "model": "sonnet",
+          "attempts": [
+            {
+              "number": 1,
+              "accepted": true,
+              "problems": [],
+              "input_tokens": 1619,
+              "output_tokens": 570,
+              "cost_usd": 0.008938,
+              "latency_s": 4.7187
+            }
+          ],
+          "fallback_reason": null,
+          "decompose": true,
+          "reason": "The request has two dependent steps: first extract structured fields from each review, then write a three-sentence product-team summary that relies on those extracted results to pick the top issue. The reviews are short, so extraction is a single subtask.",
+          "layers": [
+            [
+              "t1"
+            ],
+            [
+              "t2"
+            ]
+          ]
+        },
+        "subtasks": [
+          {
+            "id": "t1",
+            "depth": 1,
+            "parent": null,
+            "title": "Extract review fields",
+            "instruction": "For each of the three reviews below, extract: reviewer name, date, sentiment (positive, negative or mixed), and the exact sentence (copied verbatim from the review) that states the main complaint or praise.\n\nReview A (by Priya, 2026-10-02): \"Boils fast, but the lid hinge snapped after two weeks. Support took 9 days to reply.\"\nReview B (by Tom, 2026-10-11): \"Love the temperature presets. The 80 C setting is perfect for green tea. Five stars.\"\nReview C (by Lena, 2026-10-20): \"Water tastes like plastic for the first few uses. Returned it.\"\n\nOutput a clear list or table with one entry per review.",
+            "task_type": "extraction",
+            "difficulty": "low",
+            "exact_output": true,
+            "needs_user_prompt": false,
+            "depends_on": [],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by extract-ft [STAND-IN]",
+            "model": "extract-ft",
+            "models_tried": [
+              "extract-ft"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.0002525,
+            "context": [],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "extract-ft",
+                "api_model": "claude-haiku-5-5",
+                "stand_in": true,
+                "route": {
+                  "subtask_id": "t1",
+                  "model": "extract-ft",
+                  "api_model": "claude-haiku-5-5",
+                  "stand_in": true,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=low -> tier 1",
+                    "exact_output -> tier 2"
+                  ],
+                  "reason": "extract-ft [STAND-IN]: specialist for extraction (prefer_specialists=true); meets required tier 2 with tier 2; est $0.00054",
+                  "escalation_reason": null,
+                  "est_input_tokens": 403,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.0005403,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005403,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.010806,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.021612,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 1225,
+                "output_tokens": 260,
+                "cost_usd": 0.0002525,
+                "latency_s": 1.523,
+                "context": []
+              }
+            ],
+            "unrouted": null,
+            "output": "Review A: Reviewer name: Priya. Date: 2026-10-02. Sentiment: mixed. Main complaint/praise sentence: \"Support took 9 days to reply.\" (The main complaint is best captured by this sentence; \"the lid hinge snapped after two weeks\" is an equally clear complaint if you prefer that one.)\n\nReview B: Reviewer name: Tom. Date: 2026-10-11. Sentiment: positive. Main praise sentence: \"Love the temperature presets.\"\n\nReview C: Reviewer name: Lena. Date: 2026-10-20. Sentiment: negative. Main complaint sentence: \"Water tastes like plastic for the first few uses.\"",
+            "children": []
+          },
+          {
+            "id": "t2",
+            "depth": 1,
+            "parent": null,
+            "title": "Write product team summary",
+            "instruction": "Using the extracted review data provided, write exactly three sentences summarizing the feedback on the Model X kettle for the product team. The summary must name the single top issue to fix first and briefly justify the choice (for example severity, impact such as a return, or a safety/quality concern). Mention the main praise as well.",
+            "task_type": "writing",
+            "difficulty": "medium",
+            "exact_output": false,
+            "needs_user_prompt": false,
+            "depends_on": [
+              "t1"
+            ],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by sonnet",
+            "model": "sonnet",
+            "models_tried": [
+              "sonnet"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.004362,
+            "context": [
+              {
+                "label": "result:t1 (Extract review fields)",
+                "produced_by": "extract-ft",
+                "est_tokens": 139
+              }
+            ],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "route": {
+                  "subtask_id": "t2",
+                  "model": "sonnet",
+                  "api_model": "claude-sonnet-5-5",
+                  "stand_in": false,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=medium -> tier 2"
+                  ],
+                  "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01096",
+                  "escalation_reason": null,
+                  "est_input_tokens": 478,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005478,
+                      "eligible": false,
+                      "rejections": [
+                        "specialist for extraction, not writing",
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005478,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.010956,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.021912,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 1286,
+                "output_tokens": 179,
+                "cost_usd": 0.004362,
+                "latency_s": 4.6922,
+                "context": [
+                  {
+                    "label": "result:t1 (Extract review fields)",
+                    "produced_by": "extract-ft",
+                    "est_tokens": 139
+                  }
+                ]
+              }
+            ],
+            "unrouted": null,
+            "output": "Feedback on the Model X kettle across three reviews (Priya, Tom, Lena) is mixed, with Tom praising the temperature presets as the standout feature. The top issue to fix first is the lid hinge that snapped after two weeks (Priya's review), because a structural failure this early makes the kettle unusable and is the most likely to drive returns. Secondary concerns to follow up on are the plastic taste in the water during the first few uses (Lena) and a 9-day support response time (Priya).",
+            "children": []
+          }
+        ],
+        "synthesis": {
+          "mode": "synthesized",
+          "detail": "combined by sonnet",
+          "called": true,
+          "model": "sonnet",
+          "route": {
+            "subtask_id": "synthesis",
+            "model": "sonnet",
+            "api_model": "claude-sonnet-5-5",
+            "stand_in": false,
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2",
+              "exact_output -> tier 2"
+            ],
+            "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01104",
+            "escalation_reason": null,
+            "est_input_tokens": 519,
+            "candidates": [
+              {
+                "model": "extract-ft",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005519,
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "haiku",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005519,
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "sonnet",
+                "effective_tier": 2,
+                "est_cost_usd": 0.011038,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "opus",
+                "effective_tier": 3,
+                "est_cost_usd": 0.022076,
+                "eligible": true,
+                "rejections": []
+              }
+            ]
+          },
+          "context": [
+            {
+              "label": "user_prompt",
+              "produced_by": null,
+              "est_tokens": 160
+            },
+            {
+              "label": "result:t1 (Extract review fields)",
+              "produced_by": "extract-ft",
+              "est_tokens": 139
+            },
+            {
+              "label": "result:t2 (Write product team summary)",
+              "produced_by": "sonnet",
+              "est_tokens": 123
+            }
+          ],
+          "input_tokens": 822,
+          "output_tokens": 438,
+          "cost_usd": 0.006024,
+          "latency_s": 3.3739
+        },
+        "totals": {
+          "cost_usd": 0.019576499999999997,
+          "budget_usd": 0.4,
+          "calls": 4,
+          "max_calls": 40,
+          "input_tokens": 4952,
+          "output_tokens": 1447,
+          "retries": 0,
+          "escalations": 0,
+          "duration_s": 14.309,
+          "subtasks": 2,
+          "subprompts": 0,
+          "max_depth_reached": 1,
+          "status_counts": {
+            "succeeded": 2,
+            "failed": 0,
+            "refused": 0,
+            "skipped": 0
+          },
+          "reprefill_est_tokens": {
+            "prompt_tokens": 160,
+            "cross_model_tokens": 278
+          }
+        }
+      }
+    },
+    {
+      "task_id": "reviews",
+      "strategy": "direct:haiku",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.0005103999999999999,
+      "latency_s": 5.09558870003093,
+      "calls": 1,
+      "models": [
+        "haiku"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "**Review A**\n- **Reviewer:** Priya\n- **Date:** 2026-10-02\n- **Sentiment:** Mixed\n- **Key sentence:** \"Boils fast, but the lid hinge snapped after two weeks.\"\n\n**Review B**\n- **Reviewer:** Tom\n- **Date:** 2026-10-11\n- **Sentiment:** Positive\n- **Key sentence:** \"Love the temperature presets.\"\n\n**Review C**\n- **Reviewer:** Lena\n- **Date:** 2026-10-20\n- **Sentiment:** Negative\n- **Key sentence:** \"Water tastes like plastic for the first few uses.\"\n\n**Summary for the product team:**\nCustomers value the Model X's fast boiling and its temperature presets, especially the 80 C setting for green tea. The most serious problem is the lid hinge breaking after two weeks, which is a durability defect that also drew a nine-day support response time. Fix the hinge first, then review support response times, and monitor the plastic taste complaint, which may be a transient material issue but still led to a return.",
+      "trace": null
+    },
+    {
+      "task_id": "reviews",
+      "strategy": "direct:opus",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.014056,
+      "latency_s": 6.41117179999128,
+      "calls": 1,
+      "models": [
+        "opus"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "## Extracted Review Data\n\n| Reviewer | Date | Sentiment | Key sentence (exact quote) |\n|---|---|---|---|\n| Priya | 2026-10-02 | Mixed | \"Boils fast, but the lid hinge snapped after two weeks.\" |\n| Tom | 2026-10-11 | Positive | \"Love the temperature presets.\" |\n| Lena | 2026-10-20 | Negative | \"Water tastes like plastic for the first few uses.\" |\n\n**Notes on the choices:**\n- **Review A** is mixed because it praises boiling speed but complains about the broken hinge and slow support. The hinge sentence is the main complaint. The 9-day support delay is a secondary complaint.\n- **Review B** is entirely positive. \"Love the temperature presets.\" is the main praise. The next sentence about the 80 C setting gives a specific example of it.\n- **Review C** is negative. The plastic taste was serious enough that Lena returned the kettle.\n\n## Summary for the Product Team\n\nThe top issue to fix first is the lid hinge, which snapped after only two weeks of use. A failed lid on a kettle of boiling water is a safety risk as well as a durability defect, and the 9-day support response made the experience worse. Customers also reported a plastic taste in the water during early uses, which caused at least one return, while the temperature presets are a clear strength worth keeping and promoting.",
+      "trace": null
+    },
+    {
+      "task_id": "tickets",
+      "strategy": "routed",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.008236,
+      "latency_s": 4.428845899994485,
+      "calls": 2,
+      "models": [
+        "sonnet"
+      ],
+      "note": "1 subtask(s), 0 sub-prompt(s), synthesis=passthrough",
+      "error": null,
+      "skipped": false,
+      "answer": "1: billing\n2: bug\n3: feature\n4: account\n5: billing",
+      "trace": {
+        "trace_version": 1,
+        "run_id": "35ba5e5639b4",
+        "created_at": "2026-12-05T08:18:47+00:00",
+        "backend": "anthropic",
+        "prompt": "Label each support ticket with exactly one of: billing, bug, feature, account. Answer one line per ticket as `<number>: <label>`.\n1. I was charged twice for my March subscription.\n2. The export button crashes the app on Android 15.\n3. Could you add a dark mode to the dashboard?\n4. I can't log in after resetting my password.\n5. Please refund the duplicate charge from April 2.",
+        "complete": true,
+        "final_answer": "1: billing\n2: bug\n3: feature\n4: account\n5: billing",
+        "planner": {
+          "model": "sonnet",
+          "attempts": [
+            {
+              "number": 1,
+              "accepted": true,
+              "problems": [],
+              "input_tokens": 1517,
+              "output_tokens": 263,
+              "cost_usd": 0.005664,
+              "latency_s": 2.5352
+            }
+          ],
+          "fallback_reason": null,
+          "decompose": false,
+          "reason": "This is a single short classification task over five tickets that one model can handle in one pass, so splitting is unnecessary.",
+          "layers": [
+            [
+              "t1"
+            ]
+          ]
+        },
+        "subtasks": [
+          {
+            "id": "t1",
+            "depth": 1,
+            "parent": null,
+            "title": "Label support tickets",
+            "instruction": "Label each support ticket with exactly one of: billing, bug, feature, account. Answer one line per ticket as `<number>: <label>`.\n1. I was charged twice for my March subscription.\n2. The export button crashes the app on Android 15.\n3. Could you add a dark mode to the dashboard?\n4. I can't log in after resetting my password.\n5. Please refund the duplicate charge from April 2.",
+            "task_type": "classification",
+            "difficulty": "low",
+            "exact_output": true,
+            "needs_user_prompt": false,
+            "depends_on": [],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by sonnet",
+            "model": "sonnet",
+            "models_tried": [
+              "sonnet"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.002572,
+            "context": [],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "route": {
+                  "subtask_id": "t1",
+                  "model": "sonnet",
+                  "api_model": "claude-sonnet-5-5",
+                  "stand_in": false,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=low -> tier 1",
+                    "exact_output -> tier 2"
+                  ],
+                  "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01070",
+                  "escalation_reason": null,
+                  "est_input_tokens": 348,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005348,
+                      "eligible": false,
+                      "rejections": [
+                        "specialist for extraction, not classification",
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005348,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.010696,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.021392,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 1061,
+                "output_tokens": 45,
+                "cost_usd": 0.002572,
+                "latency_s": 1.8925,
+                "context": []
+              }
+            ],
+            "unrouted": null,
+            "output": "1: billing\n2: bug\n3: feature\n4: account\n5: billing",
+            "children": []
+          }
+        ],
+        "synthesis": {
+          "mode": "passthrough",
+          "detail": "single-subtask plan: its answer is the final answer",
+          "called": false,
+          "model": null,
+          "route": null,
+          "context": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_s": 0.0
+        },
+        "totals": {
+          "cost_usd": 0.008236,
+          "budget_usd": 0.4,
+          "calls": 2,
+          "max_calls": 40,
+          "input_tokens": 2578,
+          "output_tokens": 308,
+          "retries": 0,
+          "escalations": 0,
+          "duration_s": 4.429,
+          "subtasks": 1,
+          "subprompts": 0,
+          "max_depth_reached": 1,
+          "status_counts": {
+            "succeeded": 1,
+            "failed": 0,
+            "refused": 0,
+            "skipped": 0
+          },
+          "reprefill_est_tokens": {
+            "prompt_tokens": 0,
+            "cross_model_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "tickets",
+      "strategy": "direct:haiku",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 2.87e-05,
+      "latency_s": 0.7931851999601349,
+      "calls": 1,
+      "models": [
+        "haiku"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "1: billing\n2: bug\n3: feature\n4: account\n5: billing",
+      "trace": null
+    },
+    {
+      "task_id": "tickets",
+      "strategy": "direct:opus",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.001768,
+      "latency_s": 1.467400100082159,
+      "calls": 1,
+      "models": [
+        "opus"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "1: billing\n2: bug\n3: feature\n4: account\n5: billing",
+      "trace": null
+    },
+    {
+      "task_id": "trains",
+      "strategy": "routed",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.008796,
+      "latency_s": 4.6269617000361905,
+      "calls": 2,
+      "models": [
+        "sonnet"
+      ],
+      "note": "1 subtask(s), 0 sub-prompt(s), synthesis=passthrough",
+      "error": null,
+      "skipped": false,
+      "answer": "Train A's travel time is 09:40 to 14:05, which is 4 h 25 min = 265 min. Train B is 25% faster, so its speed is 1.25 times A's, and its travel time is 265 / 1.25 = 212 min = 3 h 32 min. B leaves at 10:15, so it arrives at 10:15 + 3:32 = 13:47. Answer: 13:47",
+      "trace": {
+        "trace_version": 1,
+        "run_id": "5ee0b728718a",
+        "created_at": "2026-12-05T08:18:54+00:00",
+        "backend": "anthropic",
+        "prompt": "Train A leaves at 09:40 and arrives at 14:05 the same day. Train B leaves at 10:15 on the same route and travels 25% faster than train A. At what time does train B arrive? Give the time as HH:MM.",
+        "complete": true,
+        "final_answer": "Train A's travel time is 09:40 to 14:05, which is 4 h 25 min = 265 min. Train B is 25% faster, so its speed is 1.25 times A's, and its travel time is 265 / 1.25 = 212 min = 3 h 32 min. B leaves at 10:15, so it arrives at 10:15 + 3:32 = 13:47. Answer: 13:47",
+        "planner": {
+          "model": "sonnet",
+          "attempts": [
+            {
+              "number": 1,
+              "accepted": true,
+              "problems": [],
+              "input_tokens": 1461,
+              "output_tokens": 238,
+              "cost_usd": 0.005302,
+              "latency_s": 2.4445
+            }
+          ],
+          "fallback_reason": null,
+          "decompose": false,
+          "reason": "This is a single short math word problem that one model can solve in one pass: Train A takes 4h25m (265 min), Train B at 1.25x speed takes 212 min, leaving 10:15 and arriving 13:47.",
+          "layers": [
+            [
+              "t1"
+            ]
+          ]
+        },
+        "subtasks": [
+          {
+            "id": "t1",
+            "depth": 1,
+            "parent": null,
+            "title": "Compute train B arrival",
+            "instruction": "Train A leaves at 09:40 and arrives at 14:05 the same day. Train B leaves at 10:15 on the same route and travels 25% faster than train A. At what time does train B arrive? Give the time as HH:MM.",
+            "task_type": "math",
+            "difficulty": "low",
+            "exact_output": true,
+            "needs_user_prompt": false,
+            "depends_on": [],
+            "status": "succeeded",
+            "skip_cause": null,
+            "detail": "answered by sonnet",
+            "model": "sonnet",
+            "models_tried": [
+              "sonnet"
+            ],
+            "retries": 0,
+            "escalations": 0,
+            "cost_usd": 0.003494,
+            "context": [],
+            "attempts": [
+              {
+                "number": 1,
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "route": {
+                  "subtask_id": "t1",
+                  "model": "sonnet",
+                  "api_model": "claude-sonnet-5-5",
+                  "stand_in": false,
+                  "required_tier": 2,
+                  "floor_reasons": [
+                    "difficulty=low -> tier 1",
+                    "task_type=math -> tier 2",
+                    "exact_output -> tier 2"
+                  ],
+                  "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01061",
+                  "escalation_reason": null,
+                  "est_input_tokens": 303,
+                  "candidates": [
+                    {
+                      "model": "extract-ft",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005302999999999999,
+                      "eligible": false,
+                      "rejections": [
+                        "specialist for extraction, not math",
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "haiku",
+                      "effective_tier": 1,
+                      "est_cost_usd": 0.0005302999999999999,
+                      "eligible": false,
+                      "rejections": [
+                        "tier 1 < required 2"
+                      ]
+                    },
+                    {
+                      "model": "sonnet",
+                      "effective_tier": 2,
+                      "est_cost_usd": 0.010606,
+                      "eligible": true,
+                      "rejections": []
+                    },
+                    {
+                      "model": "opus",
+                      "effective_tier": 3,
+                      "est_cost_usd": 0.021212,
+                      "eligible": true,
+                      "rejections": []
+                    }
+                  ]
+                },
+                "max_tokens": 8000,
+                "outcome": "ok",
+                "detail": "",
+                "input_tokens": 1007,
+                "output_tokens": 148,
+                "cost_usd": 0.003494,
+                "latency_s": 2.1812,
+                "context": []
+              }
+            ],
+            "unrouted": null,
+            "output": "Train A's travel time is 09:40 to 14:05, which is 4 h 25 min = 265 min. Train B is 25% faster, so its speed is 1.25 times A's, and its travel time is 265 / 1.25 = 212 min = 3 h 32 min. B leaves at 10:15, so it arrives at 10:15 + 3:32 = 13:47. Answer: 13:47",
+            "children": []
+          }
+        ],
+        "synthesis": {
+          "mode": "passthrough",
+          "detail": "single-subtask plan: its answer is the final answer",
+          "called": false,
+          "model": null,
+          "route": null,
+          "context": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_s": 0.0
+        },
+        "totals": {
+          "cost_usd": 0.008796,
+          "budget_usd": 0.4,
+          "calls": 2,
+          "max_calls": 40,
+          "input_tokens": 2468,
+          "output_tokens": 386,
+          "retries": 0,
+          "escalations": 0,
+          "duration_s": 4.627,
+          "subtasks": 1,
+          "subprompts": 0,
+          "max_depth_reached": 1,
+          "status_counts": {
+            "succeeded": 1,
+            "failed": 0,
+            "refused": 0,
+            "skipped": 0
+          },
+          "reprefill_est_tokens": {
+            "prompt_tokens": 0,
+            "cross_model_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "trains",
+      "strategy": "direct:haiku",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 9.159999999999999e-05,
+      "latency_s": 1.1999610000057146,
+      "calls": 1,
+      "models": [
+        "haiku"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "Train A's travel time: from 09:40 to 14:05 is 4 hours 25 minutes = 265 minutes.\n\nTrain B is 25% faster, so its speed is 1.25 times A's speed. For the same distance, its travel time is A's time divided by 1.25:\n\n265 / 1.25 = 212 minutes = 3 hours 32 minutes.\n\nTrain B leaves at 10:15, so it arrives at 10:15 + 3:32 = 13:47.\n\n**13:47**",
+      "trace": null
+    },
+    {
+      "task_id": "trains",
+      "strategy": "direct:opus",
+      "score": 1.0,
+      "failed_checks": [],
+      "cost_usd": 0.005244,
+      "latency_s": 2.483933899900876,
+      "calls": 1,
+      "models": [
+        "opus"
+      ],
+      "note": "",
+      "error": null,
+      "skipped": false,
+      "answer": "Train B arrives at **13:47**.\n\n1. **Train A's travel time:** From 09:40 to 14:05 is 4 h 25 min, or 265 minutes.\n2. **Train B's travel time:** Train B covers the same distance at 1.25 times A's speed, so it takes 265 ÷ 1.25 = 212 minutes, or 3 h 32 min.\n3. **Arrival time:** 10:15 + 3 h 32 min = 13:47.",
+      "trace": null
+    }
+  ]
+}

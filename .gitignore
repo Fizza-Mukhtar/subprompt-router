@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Run output (traces, benchmark raw results)
+runs/
+
+# Secrets: never commit credentials
+.env
+.env.*
+*.key

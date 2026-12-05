@@ -1,0 +1,18 @@
+Below are four small Python functions from our codebase. Each one has exactly one bug.
+
+```python
+def average(xs):
+    return sum(xs) / len(xs) - 1
+
+def last_n(items, n):
+    return items[-n:]
+
+def is_leap(year):
+    return year % 4 == 0 and year % 100 != 0
+
+def merge_dicts(a, b={}):
+    b.update(a)
+    return b
+```
+
+For each function: explain the bug in one sentence, give a corrected version, and give one assert-based test that would have caught the bug. Then write a short note for the team saying which bug is the most dangerous in production and why.

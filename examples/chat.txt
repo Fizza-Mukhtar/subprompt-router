@@ -1,0 +1,14 @@
+Hi! What is the capital of Japan? One word, please.
+>>> check: Tokyo
+---
+A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. Work it out step by step and prove that your answer is the only one. Then derive a general formula for the ball's price if the total is T and the bat costs D more.
+>>> check: 0.05
+---
+Great. Summarize what we found in one sentence.
+>>> check: 0.05
+---
+Translate that sentence into French.
+>>> check: balle
+---
+Write a Python function ball_price(total, diff) that returns the ball's price using your formula, with one assert for the $1.10 case.
+>>> check: def ball_price

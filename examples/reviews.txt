@@ -1,0 +1,7 @@
+Three customer reviews of our Model X kettle:
+
+Review A (by Priya, 2026-10-02): "Boils fast, but the lid hinge snapped after two weeks. Support took 9 days to reply."
+Review B (by Tom, 2026-10-11): "Love the temperature presets. The 80 C setting is perfect for green tea. Five stars."
+Review C (by Lena, 2026-10-20): "Water tastes like plastic for the first few uses. Returned it."
+
+For each review, extract the reviewer, the date, the sentiment (positive, negative or mixed) and the exact sentence that states the main complaint or praise. Then write a three-sentence summary for the product team that names the top issue to fix first.

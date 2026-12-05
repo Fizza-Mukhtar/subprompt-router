@@ -1,0 +1,1902 @@
+{
+  "script": "examples\\chat.txt",
+  "sessions": [
+    {
+      "backend": "anthropic",
+      "policy": "per_turn",
+      "horizon_turns": 3,
+      "turns": [
+        {
+          "turn": 1,
+          "message": "Hi! What is the capital of Japan? One word, please.",
+          "status": "ok",
+          "model": "sonnet",
+          "detail": "answered by sonnet",
+          "checks": [
+            "Tokyo"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.0003224,
+          "labeller_cost_usd": 6.440000000000001e-05,
+          "latency_s": 3.383,
+          "reply": "Tokyo",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "low",
+              "exact_output": true,
+              "source": "labeller"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=low -> tier 1",
+              "exact_output -> tier 2"
+            ],
+            "previous_model": null,
+            "model": "sonnet",
+            "action": "start",
+            "reason": "sonnet: cheapest eligible over 3 turn(s) ($0.03020); required tier 2",
+            "history_tokens": 0,
+            "new_tokens": 33,
+            "below_required_tier": false,
+            "whatif_model": "sonnet",
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.0005033,
+                "horizon_cost_usd": 0.0015099000000000002,
+                "whatif_horizon_cost_usd": 0.0015099000000000002
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.0005033,
+                "horizon_cost_usd": 0.0015099000000000002,
+                "whatif_horizon_cost_usd": 0.0015099000000000002
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.010066,
+                "horizon_cost_usd": 0.030198000000000003,
+                "whatif_horizon_cost_usd": 0.030198000000000003
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.020132,
+                "horizon_cost_usd": 0.060396000000000005,
+                "whatif_horizon_cost_usd": 0.060396000000000005
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "sonnet",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 94,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 7,
+              "cost_usd": 0.000258,
+              "latency_s": 1.18
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "message": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. Work it out step by step and prove that your answer is the only one. Then derive a general formula for the ball's price if the total is T and the bat costs D more.",
+          "status": "ok",
+          "model": "opus",
+          "detail": "answered by opus",
+          "checks": [
+            "0.05"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.024371800000000002,
+          "labeller_cost_usd": 7.580000000000001e-05,
+          "latency_s": 10.941,
+          "reply": "# The Bat and Ball Problem\n\n## Step-by-step solution\n\nLet **b** = price of the ball (in dollars).\n\n1. The bat costs $1.00 more than the ball, so the bat costs **b + 1.00**.\n2. Together they cost $1.10:\n   $$b + (b + 1.00) = 1.10$$\n3. Combine like terms:\n   $$2b + 1.00 = 1.10$$\n4. Subtract 1.00 from both sides:\n   $$2b = 0.10$$\n5. Divide by 2:\n   $$b = 0.05$$\n\n**The ball costs $0.05 (5 cents), and the bat costs $1.05.**\n\n**Check:**\n- Total: $0.05 + $1.05 = $1.10 ✓\n- Difference: $1.05 − $0.05 = $1.00 ✓\n\n*(The intuitive answer of 10 cents is wrong: the bat would then cost $1.10 and the total would be $1.20.)*\n\n## Proof that the answer is unique\n\nLet **b** be the ball's price and **B** the bat's price. The conditions give a system of two linear equations:\n\n$$B + b = 1.10$$\n$$B - b = 1.00$$\n\n**Method 1 (direct derivation):** Adding the equations gives 2B = 2.10, so B = 1.05. Subtracting them gives 2b = 0.10, so b = 0.05. Each step is a reversible algebraic operation, so any solution must equal these values. There is no other possibility.\n\n**Method 2 (contradiction):** Suppose two solutions (B₁, b₁) and (B₂, b₂) both satisfy the system. Subtracting corresponding equations gives:\n\n$$(B_1 - B_2) + (b_1 - b_2) = 0$$\n$$(B_1 - B_2) - (b_1 - b_2) = 0$$\n\nAdding these gives B₁ = B₂, and subtracting gives b₁ = b₂. The two solutions are identical, so the solution is unique.\n\n**Method 3 (determinant):** The coefficient matrix is\n$$\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}, \\quad \\det = (1)(-1) - (1)(1) = -2 \\neq 0$$\nA nonzero determinant means the system has exactly one solution. Geometrically, the two lines have slopes −1 and +1, so they are not parallel and meet at exactly one point.\n\n## General formula\n\nLet the total be **T** and let the bat cost **D** more than the ball:\n\n$$B + b = T$$\n$$B - b = D$$\n\nSubtracting the second equation from the first:\n$$2b = T - D$$\n\n$$\\boxed{b = \\frac{T - D}{2}}$$\n\nand adding the equations gives the bat's price:\n\n$$\\boxed{B = \\frac{T + D}{2}}$$\n\n**Uniqueness:** The determinant is −2 for every T and D, so there is always exactly one solution.\n\n**Realistic prices:** For the ball's price to be non-negative, you need **T ≥ D**. If D > T, the math still gives a unique answer, but the ball would have a negative price.\n\n**Check with the original numbers:** b = (1.10 − 1.00)/2 = 0.05 ✓",
+          "decision": {
+            "labels": {
+              "task_type": "reasoning",
+              "difficulty": "high",
+              "exact_output": true,
+              "source": "labeller"
+            },
+            "required_tier": 3,
+            "floor_reasons": [
+              "difficulty=high -> tier 3",
+              "exact_output -> tier 2"
+            ],
+            "previous_model": "sonnet",
+            "model": "opus",
+            "action": "switch_up",
+            "reason": "sonnet cannot take this turn (tier 2 < required 3); opus is the cheapest eligible over 3 turn(s) ($0.06218, incl. re-reading 101 history tokens for $0.00040)",
+            "history_tokens": 101,
+            "new_tokens": 81,
+            "below_required_tier": false,
+            "whatif_model": "opus",
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not reasoning",
+                  "tier 1 < required 3"
+                ],
+                "history_cost_usd": 1.0100000000000002e-05,
+                "turn_cost_usd": 0.0005182,
+                "horizon_cost_usd": 0.0015546000000000002,
+                "whatif_horizon_cost_usd": 0.0015546000000000002
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 3"
+                ],
+                "history_cost_usd": 1.0100000000000002e-05,
+                "turn_cost_usd": 0.0005182,
+                "horizon_cost_usd": 0.0015546000000000002,
+                "whatif_horizon_cost_usd": 0.0015546000000000002
+              },
+              {
+                "model": "sonnet",
+                "eligible": false,
+                "rejections": [
+                  "tier 2 < required 3"
+                ],
+                "history_cost_usd": 0.000202,
+                "turn_cost_usd": 0.010364,
+                "horizon_cost_usd": 0.031092,
+                "whatif_horizon_cost_usd": 0.031092
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.000404,
+                "turn_cost_usd": 0.020728,
+                "horizon_cost_usd": 0.062184,
+                "whatif_horizon_cost_usd": 0.062184
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "opus",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 224,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1170,
+              "cost_usd": 0.024296,
+              "latency_s": 10.034
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "message": "Great. Summarize what we found in one sentence.",
+          "status": "ok",
+          "model": "haiku",
+          "detail": "answered by haiku",
+          "checks": [
+            "0.05"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.0002771,
+          "labeller_cost_usd": 7.5e-05,
+          "latency_s": 1.902,
+          "reply": "The ball costs $0.05 and the bat costs $1.05, which is the unique solution to the system, and in general the ball costs (T − D)/2 and the bat costs (T + D)/2.",
+          "decision": {
+            "labels": {
+              "task_type": "summarization",
+              "difficulty": "low",
+              "exact_output": false,
+              "source": "labeller"
+            },
+            "required_tier": 1,
+            "floor_reasons": [
+              "difficulty=low -> tier 1"
+            ],
+            "previous_model": "opus",
+            "model": "haiku",
+            "action": "switch",
+            "reason": "switch opus -> haiku: $0.00171 vs $0.06122 for staying over 3 turn(s), after paying $0.00017 to re-read 1,394 history tokens",
+            "history_tokens": 1394,
+            "new_tokens": 32,
+            "below_required_tier": false,
+            "whatif_model": "haiku",
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not summarization"
+                ],
+                "history_cost_usd": 0.00017425,
+                "turn_cost_usd": 0.00067745,
+                "horizon_cost_usd": 0.00171173,
+                "whatif_horizon_cost_usd": 0.00155142
+              },
+              {
+                "model": "haiku",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.00017425,
+                "turn_cost_usd": 0.00067745,
+                "horizon_cost_usd": 0.00171173,
+                "whatif_horizon_cost_usd": 0.00155142
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.003485,
+                "turn_cost_usd": 0.013549,
+                "horizon_cost_usd": 0.0339558,
+                "whatif_horizon_cost_usd": 0.030610199999999997
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0002788,
+                "turn_cost_usd": 0.0204068,
+                "horizon_cost_usd": 0.061220399999999994,
+                "whatif_horizon_cost_usd": 0.061220399999999994
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "haiku",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 36,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 1332,
+              "output_tokens": 64,
+              "cost_usd": 0.00020210000000000003,
+              "latency_s": 1.125
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "message": "Translate that sentence into French.",
+          "status": "ok",
+          "model": "haiku",
+          "detail": "answered by haiku",
+          "checks": [
+            "balle"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.00014707,
+          "labeller_cost_usd": 6.7e-05,
+          "latency_s": 4.199,
+          "reply": "Le stylo coûte... pardon, voici la traduction : La balle coûte 0,05 $ et la batte coûte 1,05 $, ce qui constitue l'unique solution du système, et en général la balle coûte (T − D)/2 et la batte coûte (T + D)/2.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "low",
+              "exact_output": false,
+              "source": "labeller"
+            },
+            "required_tier": 1,
+            "floor_reasons": [
+              "difficulty=low -> tier 1"
+            ],
+            "previous_model": "haiku",
+            "model": "haiku",
+            "action": "stay",
+            "reason": "stay on haiku: $0.00155 over 3 turn(s) vs $0.03404 for sonnet, which would first re-read 1,432 history tokens ($0.00358)",
+            "history_tokens": 1432,
+            "new_tokens": 29,
+            "below_required_tier": false,
+            "whatif_model": "haiku",
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general"
+                ],
+                "history_cost_usd": 0.00017900000000000004,
+                "turn_cost_usd": 0.0006818999999999999,
+                "horizon_cost_usd": 0.0017163399999999998,
+                "whatif_horizon_cost_usd": 0.0015516599999999998
+              },
+              {
+                "model": "haiku",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 1.4320000000000002e-05,
+                "turn_cost_usd": 0.00051722,
+                "horizon_cost_usd": 0.0015516599999999998,
+                "whatif_horizon_cost_usd": 0.0015516599999999998
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.00358,
+                "turn_cost_usd": 0.013638,
+                "horizon_cost_usd": 0.0340404,
+                "whatif_horizon_cost_usd": 0.0306036
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.00716,
+                "turn_cost_usd": 0.027276,
+                "horizon_cost_usd": 0.0680808,
+                "whatif_horizon_cost_usd": 0.0612072
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "haiku",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 30,
+              "cache_read_tokens": 1332,
+              "cache_write_tokens": 122,
+              "output_tokens": 97,
+              "cost_usd": 8.007e-05,
+              "latency_s": 3.176
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "message": "Write a Python function ball_price(total, diff) that returns the ball's price using your formula, with one assert for the $1.10 case.",
+          "status": "ok",
+          "model": "sonnet",
+          "detail": "answered by sonnet",
+          "checks": [
+            "def ball_price"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.0080316,
+          "labeller_cost_usd": 7.01e-05,
+          "latency_s": 3.879,
+          "reply": "Note: my previous French translation began with a stray \"Le stylo coûte... pardon\". Please ignore that. The translation itself was: \"La balle coûte 0,05 $ et la batte coûte 1,05 $, ce qui constitue l'unique solution du système, et en général la balle coûte (T − D)/2 et la batte coûte (T + D)/2.\"\n\nHere is the function:\n\n```python\ndef ball_price(total, diff):\n    \"\"\"Return the ball's price given the total cost and how much more the bat costs.\"\"\"\n    return (total - diff) / 2\n\n\n# $1.10 case: the ball costs $0.05\nassert abs(ball_price(1.10, 1.00) - 0.05) < 1e-9\n```\n\nI used a tolerance in the assert because floating-point arithmetic can make `1.10 - 1.00` slightly inexact (it gives about `0.10000000000000009`), so a direct `==` comparison could fail.\n\nIf you want exact results, you can work in cents instead:\n\n```python\ndef ball_price_cents(total_cents, diff_cents):\n    return (total_cents - diff_cents) / 2\n\nassert ball_price_cents(110, 100) == 5\n```",
+          "decision": {
+            "labels": {
+              "task_type": "code",
+              "difficulty": "medium",
+              "exact_output": true,
+              "source": "labeller"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2",
+              "task_type=code -> tier 2",
+              "exact_output -> tier 2"
+            ],
+            "previous_model": "haiku",
+            "model": "sonnet",
+            "action": "switch_up",
+            "reason": "haiku cannot take this turn (tier 1 < required 2); sonnet is the cheapest eligible over 3 turn(s) ($0.03459, incl. re-reading 1,581 history tokens for $0.00395)",
+            "history_tokens": 1581,
+            "new_tokens": 54,
+            "below_required_tier": false,
+            "whatif_model": "sonnet",
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not code",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.00019762500000000002,
+                "turn_cost_usd": 0.000703025,
+                "horizon_cost_usd": 0.001745445,
+                "whatif_horizon_cost_usd": 0.00156363
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 1.5810000000000003e-05,
+                "turn_cost_usd": 0.00052121,
+                "horizon_cost_usd": 0.00156363,
+                "whatif_horizon_cost_usd": 0.00156363
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0039525,
+                "turn_cost_usd": 0.0140605,
+                "horizon_cost_usd": 0.034592700000000004,
+                "whatif_horizon_cost_usd": 0.0307983
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.007905,
+                "turn_cost_usd": 0.028121,
+                "horizon_cost_usd": 0.06918540000000001,
+                "whatif_horizon_cost_usd": 0.0615966
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "sonnet",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 62,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 1603,
+              "output_tokens": 383,
+              "cost_usd": 0.0079615,
+              "latency_s": 3.108
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "cost_usd": 0.03314997,
+        "calls": 10,
+        "latency_s": 24.304,
+        "turns_ok": 5,
+        "turns": 5,
+        "checks_passed": 5,
+        "checks": 5,
+        "switches": 3,
+        "turns_below_required_tier": 0,
+        "whatif_differs": 0
+      }
+    },
+    {
+      "backend": "anthropic",
+      "policy": "first_turn",
+      "horizon_turns": 3,
+      "turns": [
+        {
+          "turn": 1,
+          "message": "Hi! What is the capital of Japan? One word, please.",
+          "status": "ok",
+          "model": "sonnet",
+          "detail": "answered by sonnet",
+          "checks": [
+            "Tokyo"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.0003224,
+          "labeller_cost_usd": 6.440000000000001e-05,
+          "latency_s": 2.063,
+          "reply": "Tokyo",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "low",
+              "exact_output": true,
+              "source": "labeller"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=low -> tier 1",
+              "exact_output -> tier 2"
+            ],
+            "previous_model": null,
+            "model": "sonnet",
+            "action": "start",
+            "reason": "sonnet: cheapest eligible over 3 turn(s) ($0.03020); required tier 2",
+            "history_tokens": 0,
+            "new_tokens": 33,
+            "below_required_tier": false,
+            "whatif_model": "sonnet",
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.0005033,
+                "horizon_cost_usd": 0.0015099000000000002,
+                "whatif_horizon_cost_usd": 0.0015099000000000002
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.0005033,
+                "horizon_cost_usd": 0.0015099000000000002,
+                "whatif_horizon_cost_usd": 0.0015099000000000002
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.010066,
+                "horizon_cost_usd": 0.030198000000000003,
+                "whatif_horizon_cost_usd": 0.030198000000000003
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.020132,
+                "horizon_cost_usd": 0.060396000000000005,
+                "whatif_horizon_cost_usd": 0.060396000000000005
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "sonnet",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 94,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 7,
+              "cost_usd": 0.000258,
+              "latency_s": 1.324
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "message": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. Work it out step by step and prove that your answer is the only one. Then derive a general formula for the ball's price if the total is T and the bat costs D more.",
+          "status": "ok",
+          "model": "sonnet",
+          "detail": "answered by sonnet",
+          "checks": [
+            "0.05"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.006838,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 4.799,
+          "reply": "**Setup:** Let b = ball price and B = bat price, in dollars.\n\n- Total: B + b = 1.10\n- Difference: B = b + 1.00\n\n**Solving:**\n\nSubstitute the second equation into the first:\n\n(b + 1.00) + b = 1.10\n2b + 1.00 = 1.10\n2b = 0.10\nb = 0.05\n\nThen B = 1.05.\n\n**Check:** 1.05 + 0.05 = 1.10 ✓ and 1.05 − 0.05 = 1.00 ✓\n\n(The tempting wrong answer is 10¢. Then the bat would be $1.10 and the total $1.20, which fails.)\n\n**Uniqueness proof:**\n\nSuppose (B, b) is any pair satisfying both conditions. Every step above is an equivalence (adding or subtracting the same quantity, or dividing by 2), so it forces b = 0.05 and then B = b + 1.00 = 1.05. Hence no other solution exists.\n\nAnother way to see this is by linear algebra. The system is\n\nB + b = 1.10\nB − b = 1.00\n\nThe coefficient matrix [[1, 1], [1, −1]] has determinant (1)(−1) − (1)(1) = −2 ≠ 0, so the system has exactly one solution.\n\n**General formula:**\n\nTotal T, bat costs D more than the ball:\n\nB + b = T\nB = b + D\n\nSubstitute:\n\n2b + D = T\n**b = (T − D)/2**\n\nand **B = (T + D)/2**.\n\n**Check:** B + b = T ✓ and B − b = D ✓. The uniqueness argument is the same as before, since the determinant is still −2.\n\n**Test:** T = 1.10, D = 1.00 gives b = 0.10/2 = 0.05 ✓\n\n**Note:** For a positive ball price you need T > D. If T = D, the ball is free, and if T < D, the price would be negative, so no sensible solution exists.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "sonnet",
+            "model": "sonnet",
+            "action": "keep",
+            "reason": "first_turn policy uses sonnet",
+            "history_tokens": 101,
+            "new_tokens": 81,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 1.0100000000000002e-05,
+                "turn_cost_usd": 0.0005182,
+                "horizon_cost_usd": 0.0015546000000000002,
+                "whatif_horizon_cost_usd": 0.0015546000000000002
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 1.0100000000000002e-05,
+                "turn_cost_usd": 0.0005182,
+                "horizon_cost_usd": 0.0015546000000000002,
+                "whatif_horizon_cost_usd": 0.0015546000000000002
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.000202,
+                "turn_cost_usd": 0.010364,
+                "horizon_cost_usd": 0.031092,
+                "whatif_horizon_cost_usd": 0.031092
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.000404,
+                "turn_cost_usd": 0.020728,
+                "horizon_cost_usd": 0.062184,
+                "whatif_horizon_cost_usd": 0.062184
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "sonnet",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 224,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 639,
+              "cost_usd": 0.006838,
+              "latency_s": 4.798
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "message": "Great. Summarize what we found in one sentence.",
+          "status": "ok",
+          "model": "sonnet",
+          "detail": "answered by sonnet",
+          "checks": [
+            "0.05"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.003067,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 1.668,
+          "reply": "The ball costs $0.05 and the bat $1.05, and this is the only solution, and in general a ball with total T and bat D more costs (T − D)/2 (with the bat at (T + D)/2), which is sensible only when T > D.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "sonnet",
+            "model": "sonnet",
+            "action": "keep",
+            "reason": "first_turn policy uses sonnet",
+            "history_tokens": 863,
+            "new_tokens": 32,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.00010787500000000002,
+                "turn_cost_usd": 0.0006110750000000001,
+                "horizon_cost_usd": 0.001634735,
+                "whatif_horizon_cost_usd": 0.00153549
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.00010787500000000002,
+                "turn_cost_usd": 0.0006110750000000001,
+                "horizon_cost_usd": 0.001634735,
+                "whatif_horizon_cost_usd": 0.00153549
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 8.630000000000001e-05,
+                "turn_cost_usd": 0.0101503,
+                "horizon_cost_usd": 0.030450899999999996,
+                "whatif_horizon_cost_usd": 0.030450899999999996
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.004315,
+                "turn_cost_usd": 0.024443,
+                "horizon_cost_usd": 0.0650442,
+                "whatif_horizon_cost_usd": 0.06090179999999999
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "sonnet",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 36,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 886,
+              "output_tokens": 78,
+              "cost_usd": 0.003067,
+              "latency_s": 1.668
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "message": "Translate that sentence into French.",
+          "status": "ok",
+          "model": "sonnet",
+          "detail": "answered by sonnet",
+          "checks": [
+            "balle"
+          ],
+          "checks_passed": 0,
+          "cost_usd": 0.0016110999999999999,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 1.701,
+          "reply": "Le ballon coûte 0,05 $ et la batte 1,05 $, et c'est la seule solution ; plus généralement, avec un total T et une batte coûtant D de plus que le ballon, le ballon coûte (T − D)/2 (et la batte (T + D)/2), ce qui n'a de sens que si T > D.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "sonnet",
+            "model": "sonnet",
+            "action": "keep",
+            "reason": "first_turn policy uses sonnet",
+            "history_tokens": 1000,
+            "new_tokens": 29,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.000125,
+                "turn_cost_usd": 0.0006279,
+                "horizon_cost_usd": 0.0016537,
+                "whatif_horizon_cost_usd": 0.0015386999999999998
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.000125,
+                "turn_cost_usd": 0.0006279,
+                "horizon_cost_usd": 0.0016537,
+                "whatif_horizon_cost_usd": 0.0015386999999999998
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0001,
+                "turn_cost_usd": 0.010158,
+                "horizon_cost_usd": 0.030474,
+                "whatif_horizon_cost_usd": 0.030474
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.005,
+                "turn_cost_usd": 0.025116,
+                "horizon_cost_usd": 0.065748,
+                "whatif_horizon_cost_usd": 0.060948
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "sonnet",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 30,
+              "cache_read_tokens": 886,
+              "cache_write_tokens": 137,
+              "output_tokens": 112,
+              "cost_usd": 0.0016110999999999999,
+              "latency_s": 1.7
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "message": "Write a Python function ball_price(total, diff) that returns the ball's price using your formula, with one assert for the $1.10 case.",
+          "status": "ok",
+          "model": "sonnet",
+          "detail": "answered by sonnet",
+          "checks": [
+            "def ball_price"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.0028188,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 2.492,
+          "reply": "```python\ndef ball_price(total, diff):\n    \"\"\"Return the ball's price given the total cost and how much more the bat costs.\"\"\"\n    return (total - diff) / 2\n\n\n# The $1.10 case (use a tolerance because of floating-point rounding)\nassert abs(ball_price(1.10, 1.00) - 0.05) < 1e-9\n```\n\nFloating-point arithmetic means `1.10 - 1.00` gives `0.10000000000000009`, so a direct `== 0.05` comparison would fail. The assert therefore uses a small tolerance. If you want exact results, you can work in cents with integers, for example `ball_price(110, 100) == 5`.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "sonnet",
+            "model": "sonnet",
+            "action": "keep",
+            "reason": "first_turn policy uses sonnet",
+            "history_tokens": 1165,
+            "new_tokens": 54,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.000145625,
+                "turn_cost_usd": 0.000651025,
+                "horizon_cost_usd": 0.0016851249999999998,
+                "whatif_horizon_cost_usd": 0.0015511499999999998
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.000145625,
+                "turn_cost_usd": 0.000651025,
+                "horizon_cost_usd": 0.0016851249999999998,
+                "whatif_horizon_cost_usd": 0.0015511499999999998
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0001165,
+                "turn_cost_usd": 0.0102245,
+                "horizon_cost_usd": 0.0306735,
+                "whatif_horizon_cost_usd": 0.0306735
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.005825,
+                "turn_cost_usd": 0.026041,
+                "horizon_cost_usd": 0.066939,
+                "whatif_horizon_cost_usd": 0.061347
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "sonnet",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 62,
+              "cache_read_tokens": 1023,
+              "cache_write_tokens": 165,
+              "output_tokens": 218,
+              "cost_usd": 0.0028188,
+              "latency_s": 2.492
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "cost_usd": 0.0146573,
+        "calls": 6,
+        "latency_s": 12.723,
+        "turns_ok": 5,
+        "turns": 5,
+        "checks_passed": 4,
+        "checks": 5,
+        "switches": 0,
+        "turns_below_required_tier": 0,
+        "whatif_differs": 0
+      }
+    },
+    {
+      "backend": "anthropic",
+      "policy": "fixed:haiku",
+      "horizon_turns": 3,
+      "turns": [
+        {
+          "turn": 1,
+          "message": "Hi! What is the capital of Japan? One word, please.",
+          "status": "ok",
+          "model": "haiku",
+          "detail": "answered by haiku",
+          "checks": [
+            "Tokyo"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 1.29e-05,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 0.961,
+          "reply": "Tokyo",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": null,
+            "model": "haiku",
+            "action": "start",
+            "reason": "fixed:haiku policy uses haiku",
+            "history_tokens": 0,
+            "new_tokens": 33,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.0005033,
+                "horizon_cost_usd": 0.0015099000000000002,
+                "whatif_horizon_cost_usd": 0.0015099000000000002
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.0005033,
+                "horizon_cost_usd": 0.0015099000000000002,
+                "whatif_horizon_cost_usd": 0.0015099000000000002
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.010066,
+                "horizon_cost_usd": 0.030198000000000003,
+                "whatif_horizon_cost_usd": 0.030198000000000003
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.020132,
+                "horizon_cost_usd": 0.060396000000000005,
+                "whatif_horizon_cost_usd": 0.060396000000000005
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "haiku",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 94,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 7,
+              "cost_usd": 1.29e-05,
+              "latency_s": 0.961
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "message": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. Work it out step by step and prove that your answer is the only one. Then derive a general formula for the ball's price if the total is T and the bat costs D more.",
+          "status": "ok",
+          "model": "haiku",
+          "detail": "answered by haiku",
+          "checks": [
+            "0.05"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.0003658,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 3.944,
+          "reply": "**Step-by-step solution**\n\nLet the ball cost $b$. Then the bat costs $b + 1.00$.\n\nTotal cost:\n$$b + (b + 1.00) = 1.10$$\n$$2b + 1.00 = 1.10$$\n$$2b = 0.10$$\n$$b = 0.05$$\n\nSo the ball costs **$0.05** and the bat costs **$1.05**.\n\n**Check:** $0.05 + 1.05 = 1.10$ ✓, and $1.05 - 0.05 = 1.00$ ✓.\n\n**Proof that this is the only answer**\n\nEvery step above is an equivalence, not just an implication:\n- Subtracting 1.00 from both sides of $2b + 1.00 = 1.10$ gives $2b = 0.10$, which is valid in both directions.\n- Dividing both sides by 2 (a nonzero number) gives $b = 0.05$, again reversible.\n\nSince the original equation reduces to the single linear equation $2b = 0.10$, and a linear equation with nonzero coefficient has exactly one real solution, $b = 0.05$ is the unique solution. (Equivalently, the difference equation $\\text{bat} - \\text{ball} = 1.00$ and the sum equation $\\text{bat} + \\text{ball} = 1.10$ form a system of two independent linear equations in two unknowns, which has exactly one solution.)\n\nThe common intuitive answer of $0.10$ fails the check: a $0.10$ ball would make the bat $1.10$, totaling $1.20$.\n\n**General formula**\n\nLet the total be $T$ and the bat cost $D$ more than the ball. With ball price $b$:\n$$b + (b + D) = T$$\n$$2b + D = T$$\n$$b = \\frac{T - D}{2}$$\n\nAnd the bat price is\n$$\\text{bat} = b + D = \\frac{T + D}{2}$$\n\nFor the original numbers, $T = 1.10$ and $D = 1.00$ give $b = \\frac{1.10 - 1.00}{2} = 0.05$, as found above.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "haiku",
+            "model": "haiku",
+            "action": "keep",
+            "reason": "fixed:haiku policy uses haiku",
+            "history_tokens": 101,
+            "new_tokens": 81,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 1.0100000000000002e-05,
+                "turn_cost_usd": 0.0005182,
+                "horizon_cost_usd": 0.0015546000000000002,
+                "whatif_horizon_cost_usd": 0.0015546000000000002
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 1.0100000000000002e-05,
+                "turn_cost_usd": 0.0005182,
+                "horizon_cost_usd": 0.0015546000000000002,
+                "whatif_horizon_cost_usd": 0.0015546000000000002
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.000202,
+                "turn_cost_usd": 0.010364,
+                "horizon_cost_usd": 0.031092,
+                "whatif_horizon_cost_usd": 0.031092
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.000404,
+                "turn_cost_usd": 0.020728,
+                "horizon_cost_usd": 0.062184,
+                "whatif_horizon_cost_usd": 0.062184
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "haiku",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 223,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 687,
+              "cost_usd": 0.0003658,
+              "latency_s": 3.943
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "message": "Great. Summarize what we found in one sentence.",
+          "status": "ok",
+          "model": "haiku",
+          "detail": "answered by haiku",
+          "checks": [
+            "0.05"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.0001541,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 0.809,
+          "reply": "The bat and ball problem has a unique solution: the ball costs $0.05 and the bat costs $1.05, and in general the ball costs (T − D)/2 when the total is T and the bat costs D more.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "haiku",
+            "model": "haiku",
+            "action": "keep",
+            "reason": "fixed:haiku policy uses haiku",
+            "history_tokens": 910,
+            "new_tokens": 32,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.00011375,
+                "turn_cost_usd": 0.00061695,
+                "horizon_cost_usd": 0.0016415499999999999,
+                "whatif_horizon_cost_usd": 0.0015369
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 9.100000000000001e-06,
+                "turn_cost_usd": 0.0005122999999999999,
+                "horizon_cost_usd": 0.0015369,
+                "whatif_horizon_cost_usd": 0.0015369
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.002275,
+                "turn_cost_usd": 0.012339,
+                "horizon_cost_usd": 0.032649,
+                "whatif_horizon_cost_usd": 0.030465000000000002
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.00455,
+                "turn_cost_usd": 0.024678,
+                "horizon_cost_usd": 0.065298,
+                "whatif_horizon_cost_usd": 0.060930000000000005
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "haiku",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 36,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 932,
+              "output_tokens": 68,
+              "cost_usd": 0.0001541,
+              "latency_s": 0.809
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "message": "Translate that sentence into French.",
+          "status": "ok",
+          "model": "haiku",
+          "detail": "answered by haiku",
+          "checks": [
+            "balle"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 7.306999999999999e-05,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 1.497,
+          "reply": "Le problème de la batte et de la balle admet une solution unique : la balle coûte 0,05 $ et la batte 1,05 $, et, de façon générale, la balle coûte (T − D)/2 lorsque le total est T et que la batte coûte D de plus.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "haiku",
+            "model": "haiku",
+            "action": "keep",
+            "reason": "fixed:haiku policy uses haiku",
+            "history_tokens": 1036,
+            "new_tokens": 29,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.0001295,
+                "turn_cost_usd": 0.0006324,
+                "horizon_cost_usd": 0.00165892,
+                "whatif_horizon_cost_usd": 0.00153978
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 1.036e-05,
+                "turn_cost_usd": 0.00051326,
+                "horizon_cost_usd": 0.00153978,
+                "whatif_horizon_cost_usd": 0.00153978
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.00259,
+                "turn_cost_usd": 0.012648,
+                "horizon_cost_usd": 0.0329712,
+                "whatif_horizon_cost_usd": 0.0304848
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.00518,
+                "turn_cost_usd": 0.025296,
+                "horizon_cost_usd": 0.0659424,
+                "whatif_horizon_cost_usd": 0.0609696
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "haiku",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 30,
+              "cache_read_tokens": 932,
+              "cache_write_tokens": 126,
+              "output_tokens": 90,
+              "cost_usd": 7.306999999999999e-05,
+              "latency_s": 1.496
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "message": "Write a Python function ball_price(total, diff) that returns the ball's price using your formula, with one assert for the $1.10 case.",
+          "status": "ok",
+          "model": "haiku",
+          "detail": "answered by haiku",
+          "checks": [
+            "def ball_price"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.00010103,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 2.171,
+          "reply": "```python\ndef ball_price(total, diff):\n    \"\"\"Return the ball's price given the total cost and how much more the bat costs.\"\"\"\n    return (total - diff) / 2\n\nassert abs(ball_price(1.10, 1.00) - 0.05) < 1e-9\n```\n\nFloating-point arithmetic can introduce tiny rounding errors, so the assert compares with a tolerance rather than using exact equality.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "haiku",
+            "model": "haiku",
+            "action": "keep",
+            "reason": "fixed:haiku policy uses haiku",
+            "history_tokens": 1178,
+            "new_tokens": 54,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.00014725,
+                "turn_cost_usd": 0.00065265,
+                "horizon_cost_usd": 0.0016870099999999996,
+                "whatif_horizon_cost_usd": 0.0015515399999999997
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 1.1780000000000002e-05,
+                "turn_cost_usd": 0.0005171799999999999,
+                "horizon_cost_usd": 0.0015515399999999997,
+                "whatif_horizon_cost_usd": 0.0015515399999999997
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.002945,
+                "turn_cost_usd": 0.013053,
+                "horizon_cost_usd": 0.033504599999999995,
+                "whatif_horizon_cost_usd": 0.030677399999999994
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.00589,
+                "turn_cost_usd": 0.026106,
+                "horizon_cost_usd": 0.06700919999999999,
+                "whatif_horizon_cost_usd": 0.06135479999999999
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "haiku",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 62,
+              "cache_read_tokens": 1058,
+              "cache_write_tokens": 142,
+              "output_tokens": 133,
+              "cost_usd": 0.00010103,
+              "latency_s": 2.17
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "cost_usd": 0.0007069,
+        "calls": 5,
+        "latency_s": 9.382,
+        "turns_ok": 5,
+        "turns": 5,
+        "checks_passed": 5,
+        "checks": 5,
+        "switches": 0,
+        "turns_below_required_tier": 0,
+        "whatif_differs": 0
+      }
+    },
+    {
+      "backend": "anthropic",
+      "policy": "fixed:opus",
+      "horizon_turns": 3,
+      "turns": [
+        {
+          "turn": 1,
+          "message": "Hi! What is the capital of Japan? One word, please.",
+          "status": "ok",
+          "model": "opus",
+          "detail": "answered by opus",
+          "checks": [
+            "Tokyo"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.000516,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 0.583,
+          "reply": "Tokyo",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": null,
+            "model": "opus",
+            "action": "start",
+            "reason": "fixed:opus policy uses opus",
+            "history_tokens": 0,
+            "new_tokens": 33,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.0005033,
+                "horizon_cost_usd": 0.0015099000000000002,
+                "whatif_horizon_cost_usd": 0.0015099000000000002
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.0005033,
+                "horizon_cost_usd": 0.0015099000000000002,
+                "whatif_horizon_cost_usd": 0.0015099000000000002
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.010066,
+                "horizon_cost_usd": 0.030198000000000003,
+                "whatif_horizon_cost_usd": 0.030198000000000003
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0,
+                "turn_cost_usd": 0.020132,
+                "horizon_cost_usd": 0.060396000000000005,
+                "whatif_horizon_cost_usd": 0.060396000000000005
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "opus",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 94,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 7,
+              "cost_usd": 0.000516,
+              "latency_s": 0.583
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "message": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. Work it out step by step and prove that your answer is the only one. Then derive a general formula for the ball's price if the total is T and the bat costs D more.",
+          "status": "ok",
+          "model": "opus",
+          "detail": "answered by opus",
+          "checks": [
+            "0.05"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.025088,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 10.151,
+          "reply": "# The Bat and Ball Problem\n\n## Step-by-Step Solution\n\n**Define variables:**\n- Let *b* = price of the ball (in dollars)\n- Let *t* = price of the bat (in dollars)\n\n**Translate the conditions into equations:**\n1. Total cost: b + t = 1.10\n2. Bat costs $1.00 more than the ball: t = b + 1.00\n\n**Substitute equation (2) into equation (1):**\n\n$$b + (b + 1.00) = 1.10$$\n$$2b + 1.00 = 1.10$$\n$$2b = 0.10$$\n$$b = 0.05$$\n\n**Find the bat's price:**\n$$t = 0.05 + 1.00 = 1.05$$\n\n**Answer:** The ball costs **$0.05 (5 cents)** and the bat costs **$1.05**.\n\n**Check:**\n- Total: 0.05 + 1.05 = 1.10 ✓\n- Difference: 1.05 − 0.05 = 1.00 ✓\n\n*(The intuitive answer of 10 cents is wrong. The bat would then cost $1.10 and the total would be $1.20.)*\n\n---\n\n## Proof of Uniqueness\n\n**Argument 1 (by contradiction):**\nSuppose two solutions exist: (b₁, t₁) and (b₂, t₂). Each must satisfy 2b + 1.00 = 1.10, so 2b₁ = 0.10 and 2b₂ = 0.10. Then 2b₁ = 2b₂, and dividing by 2 (valid since 2 ≠ 0) gives b₁ = b₂. Because t = b + 1.00, it follows that t₁ = t₂. The two solutions are identical.\n\n**Argument 2 (linear algebra):**\nThe system can be written as\n\n$$\\begin{pmatrix} 1 & 1 \\\\ -1 & 1 \\end{pmatrix}\\begin{pmatrix} b \\\\ t \\end{pmatrix} = \\begin{pmatrix} 1.10 \\\\ 1.00 \\end{pmatrix}$$\n\nThe determinant of the coefficient matrix is (1)(1) − (1)(−1) = 2 ≠ 0. The matrix is invertible, so the system has exactly one solution.\n\n**Geometric view:** The lines b + t = 1.10 (slope −1) and t − b = 1.00 (slope +1) have different slopes. Two non-parallel lines intersect in exactly one point. ∎\n\n---\n\n## General Formula\n\nLet the total be **T** and the difference be **D**:\n\n$$b + t = T, \\qquad t = b + D$$\n\nSubstitute:\n$$b + (b + D) = T$$\n$$2b = T - D$$\n\n$$\\boxed{\\text{Ball} = \\frac{T - D}{2}}, \\qquad \\boxed{\\text{Bat} = \\frac{T + D}{2}}$$\n\n**Verify with the original numbers:** (1.10 − 1.00)/2 = 0.05 ✓ and (1.10 + 1.00)/2 = 1.05 ✓\n\n**Uniqueness in general:** The determinant is always 2, whatever T and D are. So there is always exactly one solution.\n\n**Real-world constraint:** For the ball's price to be non-negative, you need **T ≥ D**. If D > T, the math still gives a unique answer, but the ball's \"price\" would be negative, which makes no sense for actual prices.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "opus",
+            "model": "opus",
+            "action": "keep",
+            "reason": "fixed:opus policy uses opus",
+            "history_tokens": 101,
+            "new_tokens": 81,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 1.0100000000000002e-05,
+                "turn_cost_usd": 0.0005182,
+                "horizon_cost_usd": 0.0015546000000000002,
+                "whatif_horizon_cost_usd": 0.0015546000000000002
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 1.0100000000000002e-05,
+                "turn_cost_usd": 0.0005182,
+                "horizon_cost_usd": 0.0015546000000000002,
+                "whatif_horizon_cost_usd": 0.0015546000000000002
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.000202,
+                "turn_cost_usd": 0.010364,
+                "horizon_cost_usd": 0.031092,
+                "whatif_horizon_cost_usd": 0.031092
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.000404,
+                "turn_cost_usd": 0.020728,
+                "horizon_cost_usd": 0.062184,
+                "whatif_horizon_cost_usd": 0.062184
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "opus",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 222,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1210,
+              "cost_usd": 0.025088,
+              "latency_s": 10.151
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "message": "Great. Summarize what we found in one sentence.",
+          "status": "ok",
+          "model": "opus",
+          "detail": "answered by opus",
+          "checks": [
+            "0.05"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.008509,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 1.657,
+          "reply": "The ball costs $0.05 and the bat $1.05, the only possible solution because the two equations are independent; in general, the ball costs (T − D)/2 and the bat (T + D)/2.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "opus",
+            "model": "opus",
+            "action": "keep",
+            "reason": "fixed:opus policy uses opus",
+            "history_tokens": 1432,
+            "new_tokens": 32,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.00017900000000000004,
+                "turn_cost_usd": 0.0006822,
+                "horizon_cost_usd": 0.0017172399999999999,
+                "whatif_horizon_cost_usd": 0.0015525599999999997
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.00017900000000000004,
+                "turn_cost_usd": 0.0006822,
+                "horizon_cost_usd": 0.0017172399999999999,
+                "whatif_horizon_cost_usd": 0.0015525599999999997
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.00358,
+                "turn_cost_usd": 0.013644,
+                "horizon_cost_usd": 0.0340584,
+                "whatif_horizon_cost_usd": 0.030621600000000006
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0002864,
+                "turn_cost_usd": 0.020414400000000003,
+                "horizon_cost_usd": 0.06124320000000001,
+                "whatif_horizon_cost_usd": 0.06124320000000001
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "opus",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 36,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 1381,
+              "output_tokens": 73,
+              "cost_usd": 0.008509,
+              "latency_s": 1.657
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "message": "Translate that sentence into French.",
+          "status": "ok",
+          "model": "opus",
+          "detail": "answered by opus",
+          "checks": [
+            "balle"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.0025212,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 1.858,
+          "reply": "La balle coûte 0,05 $ et la batte 1,05 $, seule solution possible car les deux équations sont indépendantes ; en général, la balle coûte (T − D)/2 et la batte (T + D)/2.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "opus",
+            "model": "opus",
+            "action": "keep",
+            "reason": "fixed:opus policy uses opus",
+            "history_tokens": 1490,
+            "new_tokens": 29,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.00018625,
+                "turn_cost_usd": 0.00068915,
+                "horizon_cost_usd": 0.0017247499999999997,
+                "whatif_horizon_cost_usd": 0.0015533999999999997
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.00018625,
+                "turn_cost_usd": 0.00068915,
+                "horizon_cost_usd": 0.0017247499999999997,
+                "whatif_horizon_cost_usd": 0.0015533999999999997
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.003725,
+                "turn_cost_usd": 0.013783,
+                "horizon_cost_usd": 0.034197000000000005,
+                "whatif_horizon_cost_usd": 0.030621000000000002
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.000298,
+                "turn_cost_usd": 0.020414,
+                "horizon_cost_usd": 0.061242000000000005,
+                "whatif_horizon_cost_usd": 0.061242000000000005
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "opus",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 30,
+              "cache_read_tokens": 1381,
+              "cache_write_tokens": 121,
+              "output_tokens": 76,
+              "cost_usd": 0.0025212,
+              "latency_s": 1.857
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "message": "Write a Python function ball_price(total, diff) that returns the ball's price using your formula, with one assert for the $1.10 case.",
+          "status": "ok",
+          "model": "opus",
+          "detail": "answered by opus",
+          "checks": [
+            "def ball_price"
+          ],
+          "checks_passed": 1,
+          "cost_usd": 0.0060634,
+          "labeller_cost_usd": 0.0,
+          "latency_s": 2.678,
+          "reply": "```python\nimport math\n\ndef ball_price(total, diff):\n    \"\"\"Return the ball's price when the total is `total` and the bat costs `diff` more.\"\"\"\n    return (total - diff) / 2\n\nassert math.isclose(ball_price(1.10, 1.00), 0.05)\n```\n\nI used `math.isclose` because floating-point arithmetic makes `(1.10 - 1.00) / 2` evaluate to `0.05000000000000004`, so a plain `== 0.05` check would fail. For exact money calculations, you could use `decimal.Decimal(\"1.10\")` or work in cents with integers.",
+          "decision": {
+            "labels": {
+              "task_type": "general",
+              "difficulty": "medium",
+              "exact_output": false,
+              "source": "not needed"
+            },
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2"
+            ],
+            "previous_model": "opus",
+            "model": "opus",
+            "action": "keep",
+            "reason": "fixed:opus policy uses opus",
+            "history_tokens": 1608,
+            "new_tokens": 54,
+            "below_required_tier": false,
+            "whatif_model": null,
+            "options": [
+              {
+                "model": "extract-ft",
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not general",
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.000201,
+                "turn_cost_usd": 0.0007063999999999999,
+                "horizon_cost_usd": 0.0017493600000000002,
+                "whatif_horizon_cost_usd": 0.0015644400000000003
+              },
+              {
+                "model": "haiku",
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ],
+                "history_cost_usd": 0.000201,
+                "turn_cost_usd": 0.0007063999999999999,
+                "horizon_cost_usd": 0.0017493600000000002,
+                "whatif_horizon_cost_usd": 0.0015644400000000003
+              },
+              {
+                "model": "sonnet",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.00402,
+                "turn_cost_usd": 0.014128,
+                "horizon_cost_usd": 0.0346656,
+                "whatif_horizon_cost_usd": 0.030806399999999998
+              },
+              {
+                "model": "opus",
+                "eligible": true,
+                "rejections": [],
+                "history_cost_usd": 0.0003216,
+                "turn_cost_usd": 0.0205376,
+                "horizon_cost_usd": 0.061612799999999995,
+                "whatif_horizon_cost_usd": 0.061612799999999995
+              }
+            ]
+          },
+          "attempts": [
+            {
+              "model": "opus",
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 62,
+              "cache_read_tokens": 1502,
+              "cache_write_tokens": 127,
+              "output_tokens": 244,
+              "cost_usd": 0.0060634,
+              "latency_s": 2.677
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "cost_usd": 0.042697599999999995,
+        "calls": 5,
+        "latency_s": 16.927,
+        "turns_ok": 5,
+        "turns": 5,
+        "checks_passed": 5,
+        "checks": 5,
+        "switches": 0,
+        "turns_below_required_tier": 0,
+        "whatif_differs": 0
+      }
+    }
+  ]
+}

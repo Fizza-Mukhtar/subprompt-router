@@ -1,0 +1,7 @@
+I have two invoices from Northwind Supplies.
+
+Invoice NW-1042 (dated 2026-11-03): 12 ergonomic chairs at $189.50 each; 4 standing desks at $612.00 each. Payment terms: net 30, 2% discount if paid within 10 days.
+
+Invoice NW-1077 (dated 2026-11-19): 30 monitor arms at $54.25 each; shipping $85.00. Payment terms: net 45.
+
+Please (1) extract every line item exactly, (2) compute each invoice total and the combined total, (3) summarize the payment terms and which deadline comes first, and (4) draft a short email to our finance team with the totals and the deadlines.
