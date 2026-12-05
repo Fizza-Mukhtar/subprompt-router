@@ -1,0 +1,1067 @@
+{
+  "trace_version": 1,
+  "run_id": "d672470255dc",
+  "created_at": "2026-12-05T19:01:31+00:00",
+  "backend": "anthropic",
+  "prompt": "I have two invoices from Northwind Supplies.\n\nInvoice NW-1042 (dated 2026-11-03): 12 ergonomic chairs at $189.50 each; 4 standing desks at $612.00 each. Payment terms: net 30, 2% discount if paid within 10 days.\n\nInvoice NW-1077 (dated 2026-11-19): 30 monitor arms at $54.25 each; shipping $85.00. Payment terms: net 45.\n\nPlease (1) extract every line item exactly, (2) compute each invoice total and the combined total, (3) summarize the payment terms and which deadline comes first, and (4) draft a short email to our finance team with the totals and the deadlines.\n",
+  "complete": true,
+  "final_answer": "## 1. Line items\n\n**Invoice NW-1042** (dated 2026-11-03)\n- Ergonomic chairs: quantity 12, unit price $189.50\n- Standing desks: quantity 4, unit price $612.00\n\n**Invoice NW-1077** (dated 2026-11-19)\n- Monitor arms: quantity 30, unit price $54.25\n- Shipping: $85.00 (no quantity stated, so I treated it as a single charge)\n\n## 2. Totals\n\n**NW-1042**\n- Chairs: 12 × $189.50 = $2,274.00\n- Standing desks: 4 × $612.00 = $2,448.00\n- **Invoice total: $4,722.00**\n- With the 2% early-payment discount ($94.44): $4,627.56\n\n**NW-1077**\n- Monitor arms: 30 × $54.25 = $1,627.50\n- Shipping: $85.00\n- **Invoice total: $1,712.50**\n\n**Combined total: $6,434.50**\nWith the NW-1042 discount taken: $6,340.06\n\n## 3. Payment terms and deadlines\n\n- **NW-1042:** net 30, with a 2% discount if paid within 10 days.\n  - Discount deadline: 2026-11-13\n  - Net due date: 2026-12-03\n- **NW-1077:** net 45, with no discount.\n  - Net due date: 2027-01-03\n\nThe first deadline is the NW-1042 discount deadline on **2026-11-13**. If the discount is skipped, NW-1042's net due date (2026-12-03) still comes before NW-1077's (2027-01-03), by 31 days.\n\n## 4. Draft email\n\n**Subject:** Invoice totals, early-payment discount, and payment deadlines for NW-1042 and NW-1077\n\nHi Finance team,\n\nHere is the summary for invoices NW-1042 and NW-1077 from Northwind Supplies.\n\nInvoice totals:\n- NW-1042: $4,722.00\n- NW-1077: $1,712.50\n- Combined total (no discount): $6,434.50\n\nEarly-payment option for NW-1042:\nNW-1042 offers a 2% discount if paid within 10 days. The discount is $94.44, which brings the invoice to $4,627.56. If the discount is taken, the combined total becomes $6,340.06.\n\nPayment deadlines:\n- NW-1042 discount deadline: 2026-11-13\n- NW-1042 net due date: 2026-12-03\n- NW-1077 net due date: 2027-01-03\n\nThe first deadline is the NW-1042 discount deadline on 2026-11-13. If we want the discount, payment for NW-1042 must be made by that date. Otherwise, the first net due date is NW-1042 on 2026-12-03, followed by NW-1077 on 2027-01-03.\n\nPlease let me know if you need anything else.\n\nThanks",
+  "planner": {
+    "model": "sonnet",
+    "attempts": [
+      {
+        "number": 1,
+        "accepted": true,
+        "problems": [],
+        "input_tokens": 1614,
+        "output_tokens": 963,
+        "cost_usd": 0.012858,
+        "latency_s": 8.2403
+      }
+    ],
+    "fallback_reason": null,
+    "decompose": true,
+    "reason": "The request has dependent steps: extract line items, compute totals, work out terms and deadlines, then draft an email that uses the results. Splitting lets exact numbers and dates be verified before the email is written.",
+    "layers": [
+      [
+        "t1",
+        "t3"
+      ],
+      [
+        "t2"
+      ],
+      [
+        "t4"
+      ]
+    ]
+  },
+  "subtasks": [
+    {
+      "id": "t1",
+      "depth": 1,
+      "parent": null,
+      "title": "Extract line items",
+      "instruction": "Extract every line item exactly from these invoices from Northwind Supplies. Invoice NW-1042 (dated 2026-11-03): 12 ergonomic chairs at $189.50 each; 4 standing desks at $612.00 each. Payment terms: net 30, 2% discount if paid within 10 days. Invoice NW-1077 (dated 2026-11-19): 30 monitor arms at $54.25 each; shipping $85.00. Payment terms: net 45. List each line as invoice number, description, quantity, unit price. Include the shipping line. Do not compute totals.",
+      "task_type": "extraction",
+      "difficulty": "low",
+      "exact_output": true,
+      "needs_user_prompt": false,
+      "depends_on": [],
+      "status": "succeeded",
+      "skip_cause": null,
+      "detail": "answered by extract-ft [STAND-IN]",
+      "model": "extract-ft",
+      "models_tried": [
+        "extract-ft"
+      ],
+      "retries": 0,
+      "escalations": 0,
+      "cost_usd": 0.00023310000000000003,
+      "context": [],
+      "attempts": [
+        {
+          "number": 1,
+          "model": "extract-ft",
+          "api_model": "claude-haiku-5-5",
+          "stand_in": true,
+          "route": {
+            "subtask_id": "t1",
+            "model": "extract-ft",
+            "api_model": "claude-haiku-5-5",
+            "stand_in": true,
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=low -> tier 1",
+              "exact_output -> tier 2"
+            ],
+            "reason": "extract-ft [STAND-IN]: specialist for extraction (prefer_specialists=true); meets required tier 2 with tier 2; est $0.00054",
+            "escalation_reason": null,
+            "est_input_tokens": 420,
+            "candidates": [
+              {
+                "model": "extract-ft",
+                "effective_tier": 2,
+                "est_cost_usd": 0.000542,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "haiku",
+                "effective_tier": 1,
+                "est_cost_usd": 0.000542,
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "sonnet",
+                "effective_tier": 2,
+                "est_cost_usd": 0.01084,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "opus",
+                "effective_tier": 3,
+                "est_cost_usd": 0.02168,
+                "eligible": true,
+                "rejections": []
+              }
+            ]
+          },
+          "max_tokens": 8000,
+          "outcome": "ok",
+          "detail": "",
+          "input_tokens": 1261,
+          "output_tokens": 214,
+          "cost_usd": 0.00023310000000000003,
+          "latency_s": 1.7572,
+          "context": []
+        }
+      ],
+      "unrouted": null,
+      "output": "Invoice NW-1042 (dated 2026-11-03):\n- NW-1042, ergonomic chairs, quantity 12, unit price $189.50\n- NW-1042, standing desks, quantity 4, unit price $612.00\nPayment terms: net 30, 2% discount if paid within 10 days.\n\nInvoice NW-1077 (dated 2026-11-19):\n- NW-1077, monitor arms, quantity 30, unit price $54.25\n- NW-1077, shipping, quantity not stated, unit price $85.00\nPayment terms: net 45.",
+      "children": []
+    },
+    {
+      "id": "t2",
+      "depth": 1,
+      "parent": null,
+      "title": "Compute totals",
+      "instruction": "Using the extracted line items, compute each line amount (quantity x unit price), each invoice total, and the combined total of both invoices. Items: NW-1042: 12 chairs at $189.50; 4 standing desks at $612.00. NW-1077: 30 monitor arms at $54.25; shipping $85.00. Also compute the NW-1042 total if the 2% early-payment discount is taken, and the combined total using that discounted figure. Show the arithmetic and double-check it.",
+      "task_type": "math",
+      "difficulty": "medium",
+      "exact_output": true,
+      "needs_user_prompt": false,
+      "depends_on": [
+        "t1"
+      ],
+      "status": "succeeded",
+      "skip_cause": null,
+      "detail": "answered by sonnet",
+      "model": "sonnet",
+      "models_tried": [
+        "sonnet"
+      ],
+      "retries": 0,
+      "escalations": 0,
+      "cost_usd": 0.019278,
+      "context": [
+        {
+          "label": "result:t1 (Extract line items)",
+          "produced_by": "extract-ft",
+          "est_tokens": 98
+        }
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "model": "sonnet",
+          "api_model": "claude-sonnet-5-5",
+          "stand_in": false,
+          "route": {
+            "subtask_id": "t2",
+            "model": "sonnet",
+            "api_model": "claude-sonnet-5-5",
+            "stand_in": false,
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2",
+              "task_type=math -> tier 2",
+              "exact_output -> tier 2"
+            ],
+            "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01101",
+            "escalation_reason": null,
+            "est_input_tokens": 507,
+            "candidates": [
+              {
+                "model": "extract-ft",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005507,
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not math",
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "haiku",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005507,
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "sonnet",
+                "effective_tier": 2,
+                "est_cost_usd": 0.011014,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "opus",
+                "effective_tier": 3,
+                "est_cost_usd": 0.022028,
+                "eligible": true,
+                "rejections": []
+              }
+            ]
+          },
+          "max_tokens": 8000,
+          "outcome": "delegated",
+          "detail": "created 2 sub-prompts: t2.1, t2.2",
+          "input_tokens": 1373,
+          "output_tokens": 528,
+          "cost_usd": 0.008026,
+          "latency_s": 4.3737,
+          "context": [
+            {
+              "label": "result:t1 (Extract line items)",
+              "produced_by": "extract-ft",
+              "est_tokens": 98
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "model": "sonnet",
+          "api_model": "claude-sonnet-5-5",
+          "stand_in": false,
+          "route": {
+            "subtask_id": "t2",
+            "model": "sonnet",
+            "api_model": "claude-sonnet-5-5",
+            "stand_in": false,
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2",
+              "task_type=math -> tier 2",
+              "exact_output -> tier 2"
+            ],
+            "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01101",
+            "escalation_reason": null,
+            "est_input_tokens": 507,
+            "candidates": [
+              {
+                "model": "extract-ft",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005507,
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not math",
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "haiku",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005507,
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "sonnet",
+                "effective_tier": 2,
+                "est_cost_usd": 0.011014,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "opus",
+                "effective_tier": 3,
+                "est_cost_usd": 0.022028,
+                "eligible": true,
+                "rejections": []
+              }
+            ]
+          },
+          "max_tokens": 8000,
+          "outcome": "ok",
+          "detail": "",
+          "input_tokens": 1781,
+          "output_tokens": 769,
+          "cost_usd": 0.011252,
+          "latency_s": 6.703,
+          "context": [
+            {
+              "label": "result:t1 (Extract line items)",
+              "produced_by": "extract-ft",
+              "est_tokens": 98
+            },
+            {
+              "label": "subresult:t2.1 (NW-1042 totals)",
+              "produced_by": "sonnet",
+              "est_tokens": 251
+            },
+            {
+              "label": "subresult:t2.2 (NW-1077 totals)",
+              "produced_by": "sonnet",
+              "est_tokens": 141
+            }
+          ]
+        }
+      ],
+      "unrouted": null,
+      "output": "Line amounts and invoice totals\n\nInvoice NW-1042:\n- Chairs: 12 x $189.50 = $2,274.00 (check: 189.50 x 10 = 1,895.00; 189.50 x 2 = 379.00; sum 2,274.00)\n- Standing desks: 4 x $612.00 = $2,448.00 (check: 612 x 2 = 1,224; doubled = 2,448)\n- Invoice total: 2,274.00 + 2,448.00 = $4,722.00\n\nInvoice NW-1077:\n- Monitor arms: 30 x $54.25 = $1,627.50 (check: 30 x 54 = 1,620 + 30 x 0.25 = 7.50)\n- Shipping: $85.00 (single charge; quantity not stated, treated as 1)\n- Invoice total: 1,627.50 + 85.00 = $1,712.50\n\nCombined total (no discount): 4,722.00 + 1,712.50 = $6,434.50\nCheck: 4,700 + 1,700 = 6,400; 22 + 12.50 = 34.50; total 6,434.50 ✓\n\nWith 2% early-payment discount on NW-1042 (terms: net 30, 2% if paid within 10 days):\n- Discount: 4,722.00 x 0.02 = $94.44 (check: 1% = 47.22, doubled = 94.44)\n- NW-1042 discounted total: 4,722.00 - 94.44 = $4,627.56 (check: 4,722 x 0.98 = 4,627.56)\n- Combined total using discounted NW-1042: 4,627.56 + 1,712.50 = $6,340.06\nCheck: 6,434.50 - 94.44 = 6,340.06 ✓\n\nNotes: NW-1077 has only net 45 terms, with no discount. The discount applies to the whole NW-1042 invoice total, as the terms state no exclusions.\n\nSummary:\n- NW-1042 total: $4,722.00 (discounted: $4,627.56)\n- NW-1077 total: $1,712.50\n- Combined total: $6,434.50\n- Combined total with NW-1042 discount: $6,340.06",
+      "children": [
+        {
+          "id": "t2.1",
+          "depth": 2,
+          "parent": "t2",
+          "title": "NW-1042 totals",
+          "instruction": "Compute for invoice NW-1042: line amount for 12 ergonomic chairs at $189.50 each; line amount for 4 standing desks at $612.00 each; the invoice total (sum of the two lines); and the invoice total after a 2% early-payment discount (total x 0.98), also stating the discount amount. Show the arithmetic step by step and double-check it with a second method. Give final figures in dollars to two decimals.",
+          "task_type": "math",
+          "difficulty": "low",
+          "exact_output": false,
+          "needs_user_prompt": false,
+          "depends_on": [],
+          "status": "succeeded",
+          "skip_cause": null,
+          "detail": "answered by sonnet",
+          "model": "sonnet",
+          "models_tried": [
+            "sonnet"
+          ],
+          "retries": 0,
+          "escalations": 0,
+          "cost_usd": 0.00756,
+          "context": [],
+          "attempts": [
+            {
+              "number": 1,
+              "model": "sonnet",
+              "api_model": "claude-sonnet-5-5",
+              "stand_in": false,
+              "route": {
+                "subtask_id": "t2.1",
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "required_tier": 2,
+                "floor_reasons": [
+                  "difficulty=low -> tier 1",
+                  "task_type=math -> tier 2"
+                ],
+                "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01039",
+                "escalation_reason": null,
+                "est_input_tokens": 193,
+                "candidates": [
+                  {
+                    "model": "extract-ft",
+                    "effective_tier": 1,
+                    "est_cost_usd": 0.0005193,
+                    "eligible": false,
+                    "rejections": [
+                      "specialist for extraction, not math",
+                      "tier 1 < required 2"
+                    ]
+                  },
+                  {
+                    "model": "haiku",
+                    "effective_tier": 1,
+                    "est_cost_usd": 0.0005193,
+                    "eligible": false,
+                    "rejections": [
+                      "tier 1 < required 2"
+                    ]
+                  },
+                  {
+                    "model": "sonnet",
+                    "effective_tier": 2,
+                    "est_cost_usd": 0.010386,
+                    "eligible": true,
+                    "rejections": []
+                  },
+                  {
+                    "model": "opus",
+                    "effective_tier": 3,
+                    "est_cost_usd": 0.020772,
+                    "eligible": true,
+                    "rejections": []
+                  }
+                ]
+              },
+              "max_tokens": 8000,
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 475,
+              "output_tokens": 661,
+              "cost_usd": 0.00756,
+              "latency_s": 6.7436,
+              "context": []
+            }
+          ],
+          "unrouted": null,
+          "output": "Invoice NW-1042\n\nStep 1 – Chairs: 12 x $189.50 = 12 x 189 + 12 x 0.50 = 2,268 + 6 = $2,268.00 + $6.00 = $2,274.00\nCheck (second method): 189.50 x 10 = 1,895.00; 189.50 x 2 = 379.00; 1,895.00 + 379.00 = $2,274.00 ✓\n\nStep 2 – Standing desks: 4 x $612.00 = 4 x 600 + 4 x 12 = 2,400 + 48 = $2,448.00\nCheck: 612 x 2 = 1,224; 1,224 x 2 = $2,448.00 ✓\n\nStep 3 – Invoice total: 2,274.00 + 2,448.00 = $4,722.00\nCheck: 2,300 + 2,448 = 4,748, minus the 26.00 added to the chair line = 4,722.00 ✓\n\nStep 4 – 2% early-payment discount: 4,722.00 x 0.02 = $94.44\nCheck: 1% = 47.22; doubled = 94.44 ✓\n\nStep 5 – Total after discount: 4,722.00 x 0.98 = 4,722.00 - 94.44 = $4,627.56\nCheck: 4,722 x 0.98 = 4,722 x 1 - 4,722 x 0.02 = 4,627.56; also 4,700 x 0.98 = 4,606.00 and 22 x 0.98 = 21.56, sum = 4,627.56 ✓\n\nFinal figures:\n- Chairs line (12 x $189.50): $2,274.00\n- Standing desks line (4 x $612.00): $2,448.00\n- Invoice total: $4,722.00\n- Discount amount (2%): $94.44\n- Total after 2% early-payment discount: $4,627.56",
+          "children": []
+        },
+        {
+          "id": "t2.2",
+          "depth": 2,
+          "parent": "t2",
+          "title": "NW-1077 totals",
+          "instruction": "Compute for invoice NW-1077: line amount for 30 monitor arms at $54.25 each; the shipping line of $85.00 (treat as a single charge of $85.00); and the invoice total (sum of the two lines). Show the arithmetic step by step and double-check it with a second method. Give final figures in dollars to two decimals.",
+          "task_type": "math",
+          "difficulty": "low",
+          "exact_output": false,
+          "needs_user_prompt": false,
+          "depends_on": [],
+          "status": "succeeded",
+          "skip_cause": null,
+          "detail": "answered by sonnet",
+          "model": "sonnet",
+          "models_tried": [
+            "sonnet"
+          ],
+          "retries": 0,
+          "escalations": 0,
+          "cost_usd": 0.00448,
+          "context": [],
+          "attempts": [
+            {
+              "number": 1,
+              "model": "sonnet",
+              "api_model": "claude-sonnet-5-5",
+              "stand_in": false,
+              "route": {
+                "subtask_id": "t2.2",
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "required_tier": 2,
+                "floor_reasons": [
+                  "difficulty=low -> tier 1",
+                  "task_type=math -> tier 2"
+                ],
+                "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01034",
+                "escalation_reason": null,
+                "est_input_tokens": 170,
+                "candidates": [
+                  {
+                    "model": "extract-ft",
+                    "effective_tier": 1,
+                    "est_cost_usd": 0.000517,
+                    "eligible": false,
+                    "rejections": [
+                      "specialist for extraction, not math",
+                      "tier 1 < required 2"
+                    ]
+                  },
+                  {
+                    "model": "haiku",
+                    "effective_tier": 1,
+                    "est_cost_usd": 0.000517,
+                    "eligible": false,
+                    "rejections": [
+                      "tier 1 < required 2"
+                    ]
+                  },
+                  {
+                    "model": "sonnet",
+                    "effective_tier": 2,
+                    "est_cost_usd": 0.01034,
+                    "eligible": true,
+                    "rejections": []
+                  },
+                  {
+                    "model": "opus",
+                    "effective_tier": 3,
+                    "est_cost_usd": 0.02068,
+                    "eligible": true,
+                    "rejections": []
+                  }
+                ]
+              },
+              "max_tokens": 8000,
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 445,
+              "output_tokens": 359,
+              "cost_usd": 0.00448,
+              "latency_s": 3.3829,
+              "context": []
+            }
+          ],
+          "unrouted": null,
+          "output": "Invoice NW-1077\n\nStep 1 - Line amount (monitor arms): 30 x $54.25\n- Method 1: 54.25 x 30 = 54.25 x 3 x 10 = 162.75 x 10 = $1,627.50\n- Method 2 (split the price): 30 x 54 = 1,620.00; 30 x 0.25 = 7.50; 1,620.00 + 7.50 = $1,627.50\n- Both methods agree.\n\nStep 2 - Shipping: single charge of $85.00\n\nStep 3 - Invoice total: 1,627.50 + 85.00\n- Method 1: 1,627.50 + 85.00 = $1,712.50\n- Method 2: 1,627.50 + 80 = 1,707.50; 1,707.50 + 5 = $1,712.50\n- Both methods agree.\n\nFinal figures:\n- Monitor arms line amount: $1,627.50\n- Shipping: $85.00\n- Invoice total: $1,712.50",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "depth": 1,
+      "parent": null,
+      "title": "Payment terms and deadlines",
+      "instruction": "Summarize the payment terms and compute the due dates. NW-1042 is dated 2026-11-03 with net 30 and a 2% discount if paid within 10 days. NW-1077 is dated 2026-11-19 with net 45. Give the discount deadline and the net due date for NW-1042, and the due date for NW-1077. State which deadline comes first, counting the discount deadline, and which comes first among the final net due dates. Verify the date arithmetic carefully.",
+      "task_type": "reasoning",
+      "difficulty": "medium",
+      "exact_output": true,
+      "needs_user_prompt": false,
+      "depends_on": [],
+      "status": "succeeded",
+      "skip_cause": null,
+      "detail": "answered by sonnet",
+      "model": "sonnet",
+      "models_tried": [
+        "sonnet"
+      ],
+      "retries": 0,
+      "escalations": 0,
+      "cost_usd": 0.014787999999999999,
+      "context": [],
+      "attempts": [
+        {
+          "number": 1,
+          "model": "sonnet",
+          "api_model": "claude-sonnet-5-5",
+          "stand_in": false,
+          "route": {
+            "subtask_id": "t3",
+            "model": "sonnet",
+            "api_model": "claude-sonnet-5-5",
+            "stand_in": false,
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2",
+              "exact_output -> tier 2"
+            ],
+            "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01082",
+            "escalation_reason": null,
+            "est_input_tokens": 411,
+            "candidates": [
+              {
+                "model": "extract-ft",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005411,
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not reasoning",
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "haiku",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005411,
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "sonnet",
+                "effective_tier": 2,
+                "est_cost_usd": 0.010822,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "opus",
+                "effective_tier": 3,
+                "est_cost_usd": 0.021644,
+                "eligible": true,
+                "rejections": []
+              }
+            ]
+          },
+          "max_tokens": 8000,
+          "outcome": "delegated",
+          "detail": "created 2 sub-prompts: t3.1, t3.2",
+          "input_tokens": 1153,
+          "output_tokens": 642,
+          "cost_usd": 0.008726,
+          "latency_s": 5.3386,
+          "context": []
+        },
+        {
+          "number": 2,
+          "model": "sonnet",
+          "api_model": "claude-sonnet-5-5",
+          "stand_in": false,
+          "route": {
+            "subtask_id": "t3",
+            "model": "sonnet",
+            "api_model": "claude-sonnet-5-5",
+            "stand_in": false,
+            "required_tier": 2,
+            "floor_reasons": [
+              "difficulty=medium -> tier 2",
+              "exact_output -> tier 2"
+            ],
+            "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01082",
+            "escalation_reason": null,
+            "est_input_tokens": 411,
+            "candidates": [
+              {
+                "model": "extract-ft",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005411,
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not reasoning",
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "haiku",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005411,
+                "eligible": false,
+                "rejections": [
+                  "tier 1 < required 2"
+                ]
+              },
+              {
+                "model": "sonnet",
+                "effective_tier": 2,
+                "est_cost_usd": 0.010822,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "opus",
+                "effective_tier": 3,
+                "est_cost_usd": 0.021644,
+                "eligible": true,
+                "rejections": []
+              }
+            ]
+          },
+          "max_tokens": 8000,
+          "outcome": "ok",
+          "detail": "",
+          "input_tokens": 956,
+          "output_tokens": 415,
+          "cost_usd": 0.006062,
+          "latency_s": 3.3597,
+          "context": [
+            {
+              "label": "subresult:t3.1 (NW-1042 deadlines)",
+              "produced_by": "sonnet",
+              "est_tokens": 69
+            },
+            {
+              "label": "subresult:t3.2 (NW-1077 due date)",
+              "produced_by": "sonnet",
+              "est_tokens": 83
+            }
+          ]
+        }
+      ],
+      "unrouted": null,
+      "output": "Payment terms summary:\n- NW-1042 (dated 2026-11-03): net 30, with a 2% discount if paid within 10 days.\n  - Discount deadline: 2026-11-13 (Nov 3 + 10 days).\n  - Net due date: 2026-12-03 (Nov 3 + 30 days: 27 days to Nov 30, plus 3 = Dec 3).\n- NW-1077 (dated 2026-11-19): net 45.\n  - Net due date: 2027-01-03 (Nov 19 + 11 days = Nov 30; + 31 = Dec 31; + 3 = Jan 3).\n\nVerification: I rechecked each calculation. November has 30 days and December has 31, and the results match the subtask checks.\n\nOrdering:\n- Counting the discount deadline, the earliest deadline overall is the NW-1042 discount deadline, 2026-11-13. After that come the NW-1042 net due date (2026-12-03), then the NW-1077 net due date (2027-01-03).\n- Among the final net due dates only, NW-1042 comes first (2026-12-03), ahead of NW-1077 (2027-01-03), a gap of 31 days.",
+      "children": [
+        {
+          "id": "t3.1",
+          "depth": 2,
+          "parent": "t3",
+          "title": "NW-1042 deadlines",
+          "instruction": "Invoice NW-1042 is dated 2026-11-03 with terms net 30 and a 2% discount if paid within 10 days. Compute (a) the discount deadline (invoice date + 10 days) and (b) the net due date (invoice date + 30 days). Verify the arithmetic carefully, remembering that November has 30 days. Give both dates in YYYY-MM-DD format with a one-line check of the calculation for each.",
+          "task_type": "math",
+          "difficulty": "low",
+          "exact_output": false,
+          "needs_user_prompt": false,
+          "depends_on": [],
+          "status": "succeeded",
+          "skip_cause": null,
+          "detail": "answered by sonnet",
+          "model": "sonnet",
+          "models_tried": [
+            "sonnet"
+          ],
+          "retries": 0,
+          "escalations": 0,
+          "cost_usd": 0.002548,
+          "context": [],
+          "attempts": [
+            {
+              "number": 1,
+              "model": "sonnet",
+              "api_model": "claude-sonnet-5-5",
+              "stand_in": false,
+              "route": {
+                "subtask_id": "t3.1",
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "required_tier": 2,
+                "floor_reasons": [
+                  "difficulty=low -> tier 1",
+                  "task_type=math -> tier 2"
+                ],
+                "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01037",
+                "escalation_reason": null,
+                "est_input_tokens": 185,
+                "candidates": [
+                  {
+                    "model": "extract-ft",
+                    "effective_tier": 1,
+                    "est_cost_usd": 0.0005185,
+                    "eligible": false,
+                    "rejections": [
+                      "specialist for extraction, not math",
+                      "tier 1 < required 2"
+                    ]
+                  },
+                  {
+                    "model": "haiku",
+                    "effective_tier": 1,
+                    "est_cost_usd": 0.0005185,
+                    "eligible": false,
+                    "rejections": [
+                      "tier 1 < required 2"
+                    ]
+                  },
+                  {
+                    "model": "sonnet",
+                    "effective_tier": 2,
+                    "est_cost_usd": 0.01037,
+                    "eligible": true,
+                    "rejections": []
+                  },
+                  {
+                    "model": "opus",
+                    "effective_tier": 3,
+                    "est_cost_usd": 0.02074,
+                    "eligible": true,
+                    "rejections": []
+                  }
+                ]
+              },
+              "max_tokens": 8000,
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 479,
+              "output_tokens": 159,
+              "cost_usd": 0.002548,
+              "latency_s": 2.3997,
+              "context": []
+            }
+          ],
+          "unrouted": null,
+          "output": "(a) Discount deadline: 2026-11-13. Check: Nov 3 + 10 days = Nov 13 (3 + 10 = 13, within November's 30 days). (b) Net due date: 2026-12-03. Check: Nov 3 + 30 days: 27 days remain in November after Nov 3 (30 - 3 = 27) to reach Nov 30, and 3 more days gives Dec 3 (27 + 3 = 30).",
+          "children": []
+        },
+        {
+          "id": "t3.2",
+          "depth": 2,
+          "parent": "t3",
+          "title": "NW-1077 due date",
+          "instruction": "Invoice NW-1077 is dated 2026-11-19 with terms net 45. Compute the net due date (invoice date + 45 days). Verify the arithmetic carefully, remembering that November has 30 days and December has 31. Give the date in YYYY-MM-DD format with a short step-by-step check.",
+          "task_type": "math",
+          "difficulty": "low",
+          "exact_output": false,
+          "needs_user_prompt": false,
+          "depends_on": [],
+          "status": "succeeded",
+          "skip_cause": null,
+          "detail": "answered by sonnet",
+          "model": "sonnet",
+          "models_tried": [
+            "sonnet"
+          ],
+          "retries": 0,
+          "escalations": 0,
+          "cost_usd": 0.002844,
+          "context": [],
+          "attempts": [
+            {
+              "number": 1,
+              "model": "sonnet",
+              "api_model": "claude-sonnet-5-5",
+              "stand_in": false,
+              "route": {
+                "subtask_id": "t3.2",
+                "model": "sonnet",
+                "api_model": "claude-sonnet-5-5",
+                "stand_in": false,
+                "required_tier": 2,
+                "floor_reasons": [
+                  "difficulty=low -> tier 1",
+                  "task_type=math -> tier 2"
+                ],
+                "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01032",
+                "escalation_reason": null,
+                "est_input_tokens": 159,
+                "candidates": [
+                  {
+                    "model": "extract-ft",
+                    "effective_tier": 1,
+                    "est_cost_usd": 0.0005159,
+                    "eligible": false,
+                    "rejections": [
+                      "specialist for extraction, not math",
+                      "tier 1 < required 2"
+                    ]
+                  },
+                  {
+                    "model": "haiku",
+                    "effective_tier": 1,
+                    "est_cost_usd": 0.0005159,
+                    "eligible": false,
+                    "rejections": [
+                      "tier 1 < required 2"
+                    ]
+                  },
+                  {
+                    "model": "sonnet",
+                    "effective_tier": 2,
+                    "est_cost_usd": 0.010318,
+                    "eligible": true,
+                    "rejections": []
+                  },
+                  {
+                    "model": "opus",
+                    "effective_tier": 3,
+                    "est_cost_usd": 0.020636,
+                    "eligible": true,
+                    "rejections": []
+                  }
+                ]
+              },
+              "max_tokens": 8000,
+              "outcome": "ok",
+              "detail": "",
+              "input_tokens": 437,
+              "output_tokens": 197,
+              "cost_usd": 0.002844,
+              "latency_s": 4.1696,
+              "context": []
+            }
+          ],
+          "unrouted": null,
+          "output": "Net due date: 2027-01-03. Check: Start 2026-11-19. Days left in November after the 19th: 30 - 19 = 11, so 2026-11-30 is day 11. Add December's 31 days: 11 + 31 = 42, so 2026-12-31 is day 42. Remaining days: 45 - 42 = 3, so day 45 is 2027-01-03. Cross-check: Nov 19 + 45 days = Nov 19 + 11 (Nov 30) + 31 (Dec 31) + 3 = Jan 3, 2027.",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "depth": 1,
+      "parent": null,
+      "title": "Draft finance email",
+      "instruction": "Write a short, professional email to the finance team that states the total for each invoice, the combined total, the early-payment discount option for NW-1042 with its savings, and the payment deadlines, noting which comes first. Use the figures and dates from the provided results exactly, without changing them.",
+      "task_type": "writing",
+      "difficulty": "low",
+      "exact_output": false,
+      "needs_user_prompt": false,
+      "depends_on": [
+        "t2",
+        "t3"
+      ],
+      "status": "succeeded",
+      "skip_cause": null,
+      "detail": "answered by haiku",
+      "model": "haiku",
+      "models_tried": [
+        "haiku"
+      ],
+      "retries": 0,
+      "escalations": 0,
+      "cost_usd": 0.00044670000000000007,
+      "context": [
+        {
+          "label": "result:t2 (Compute totals)",
+          "produced_by": "sonnet",
+          "est_tokens": 328
+        },
+        {
+          "label": "result:t3 (Payment terms and deadlines)",
+          "produced_by": "sonnet",
+          "est_tokens": 209
+        }
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "model": "haiku",
+          "api_model": "claude-haiku-5-5",
+          "stand_in": false,
+          "route": {
+            "subtask_id": "t4",
+            "model": "haiku",
+            "api_model": "claude-haiku-5-5",
+            "stand_in": false,
+            "required_tier": 1,
+            "floor_reasons": [
+              "difficulty=low -> tier 1"
+            ],
+            "reason": "haiku: cheapest of 3 eligible models (objective=cost); meets required tier 1 with tier 1; est $0.00059",
+            "escalation_reason": null,
+            "est_input_tokens": 918,
+            "candidates": [
+              {
+                "model": "extract-ft",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005918,
+                "eligible": false,
+                "rejections": [
+                  "specialist for extraction, not writing"
+                ]
+              },
+              {
+                "model": "haiku",
+                "effective_tier": 1,
+                "est_cost_usd": 0.0005918,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "sonnet",
+                "effective_tier": 2,
+                "est_cost_usd": 0.011836,
+                "eligible": true,
+                "rejections": []
+              },
+              {
+                "model": "opus",
+                "effective_tier": 3,
+                "est_cost_usd": 0.023672,
+                "eligible": true,
+                "rejections": []
+              }
+            ]
+          },
+          "max_tokens": 8000,
+          "outcome": "ok",
+          "detail": "",
+          "input_tokens": 2267,
+          "output_tokens": 440,
+          "cost_usd": 0.00044670000000000007,
+          "latency_s": 2.6503,
+          "context": [
+            {
+              "label": "result:t2 (Compute totals)",
+              "produced_by": "sonnet",
+              "est_tokens": 328
+            },
+            {
+              "label": "result:t3 (Payment terms and deadlines)",
+              "produced_by": "sonnet",
+              "est_tokens": 209
+            }
+          ]
+        }
+      ],
+      "unrouted": null,
+      "output": "Subject: Invoice totals, early-payment discount, and payment deadlines for NW-1042 and NW-1077\n\nHi Finance team,\n\nHere is the summary for invoices NW-1042 and NW-1077.\n\nInvoice totals:\n- NW-1042: $4,722.00\n- NW-1077: $1,712.50\n- Combined total (no discount): $6,434.50\n\nEarly-payment option for NW-1042:\nNW-1042 offers a 2% discount if paid within 10 days. The discount is $94.44, which brings the invoice to $4,627.56. If the discount is taken, the combined total becomes $6,340.06.\n\nPayment deadlines:\n- NW-1042 discount deadline: 2026-11-13\n- NW-1042 net due date: 2026-12-03\n- NW-1077 net due date: 2027-01-03\n\nThe first deadline is the NW-1042 discount deadline on 2026-11-13. If we want the discount, payment for NW-1042 must be made by that date. Otherwise, the first net due date is NW-1042 on 2026-12-03, followed by NW-1077 on 2027-01-03.\n\nPlease let me know if you need anything else.\n\nThanks",
+      "children": []
+    }
+  ],
+  "synthesis": {
+    "mode": "synthesized",
+    "detail": "combined by sonnet",
+    "called": true,
+    "model": "sonnet",
+    "route": {
+      "subtask_id": "synthesis",
+      "model": "sonnet",
+      "api_model": "claude-sonnet-5-5",
+      "stand_in": false,
+      "required_tier": 2,
+      "floor_reasons": [
+        "difficulty=medium -> tier 2",
+        "exact_output -> tier 2"
+      ],
+      "reason": "sonnet: cheapest of 2 eligible models (objective=cost); meets required tier 2 with tier 2; est $0.01220",
+      "escalation_reason": null,
+      "est_input_tokens": 1100,
+      "candidates": [
+        {
+          "model": "extract-ft",
+          "effective_tier": 1,
+          "est_cost_usd": 0.00061,
+          "eligible": false,
+          "rejections": [
+            "specialist for extraction, not general",
+            "tier 1 < required 2"
+          ]
+        },
+        {
+          "model": "haiku",
+          "effective_tier": 1,
+          "est_cost_usd": 0.00061,
+          "eligible": false,
+          "rejections": [
+            "tier 1 < required 2"
+          ]
+        },
+        {
+          "model": "sonnet",
+          "effective_tier": 2,
+          "est_cost_usd": 0.0122,
+          "eligible": true,
+          "rejections": []
+        },
+        {
+          "model": "opus",
+          "effective_tier": 3,
+          "est_cost_usd": 0.0244,
+          "eligible": true,
+          "rejections": []
+        }
+      ]
+    },
+    "context": [
+      {
+        "label": "user_prompt",
+        "produced_by": null,
+        "est_tokens": 142
+      },
+      {
+        "label": "result:t1 (Extract line items)",
+        "produced_by": "extract-ft",
+        "est_tokens": 98
+      },
+      {
+        "label": "result:t2 (Compute totals)",
+        "produced_by": "sonnet",
+        "est_tokens": 328
+      },
+      {
+        "label": "result:t3 (Payment terms and deadlines)",
+        "produced_by": "sonnet",
+        "est_tokens": 209
+      },
+      {
+        "label": "result:t4 (Draft finance email)",
+        "produced_by": "haiku",
+        "est_tokens": 226
+      }
+    ],
+    "input_tokens": 2191,
+    "output_tokens": 954,
+    "cost_usd": 0.013922,
+    "latency_s": 5.85
+  },
+  "totals": {
+    "cost_usd": 0.0789578,
+    "budget_usd": 0.4,
+    "calls": 12,
+    "max_calls": 40,
+    "input_tokens": 14432,
+    "output_tokens": 6301,
+    "retries": 0,
+    "escalations": 0,
+    "duration_s": 36.323,
+    "subtasks": 4,
+    "subprompts": 4,
+    "max_depth_reached": 2,
+    "status_counts": {
+      "succeeded": 8,
+      "failed": 0,
+      "refused": 0,
+      "skipped": 0
+    },
+    "reprefill_est_tokens": {
+      "prompt_tokens": 142,
+      "cross_model_tokens": 1057
+    }
+  }
+}
